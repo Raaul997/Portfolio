@@ -37,7 +37,7 @@ Claves: quien eres, quien es raul, raul lopez, sobre ti, sobre raul, hablame de 
 Audio:
 Seccion: sobre-mi
 
-Soy Raúl López, desarrollador web, de agentes y de automatizaciones, y vivo en Madrid. Desde pequeño me he fijado más en el diseño de las webs y los videojuegos que en su historia.
+Soy Raúl López, desarrollador web, de agentes y de automatizaciones, y vivo en Madrid. Desde bien pequeño me he fijado más en los diseños de las webs, aplicaciones y videojuegos que en la propia historia de los mismos.
 
 ## experiencia
 Pregunta: ¿Dónde has trabajado?
