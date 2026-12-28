@@ -72,7 +72,7 @@
     };
     const medidor = new ResizeObserver(medir);
     [cabeza, ...pila.querySelectorAll('.proyecto-info')].forEach((el) => medidor.observe(el));
-    window.addEventListener('resize', medir);
+    window.addEventListener('resize', () => { medir(); repasar(); });
 
     // Traer una carpeta al frente. Al llegar la siguiente con el scroll, vuelven a su orden.
     let altura = 0; // última posición dada; la más alta queda delante
@@ -84,7 +84,22 @@
     const llegando = (puestas) => proyectos.find((p, i) => !puestas.includes(i)
       && arriba(p) - p.querySelector('.lengueta').offsetHeight < window.innerHeight);
 
+    // Las carpetas suben desde abajo casi transparentes y ganan opacidad, poco a poco, hasta colocarse.
+    const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+    const aclarar = () => {
+      const alto = window.innerHeight;
+      const sitio = seccion.classList.contains('sin-apilar') ? alto * 0.4 : parseFloat(getComputedStyle(proyectos[0]).top);
+      const lugares = proyectos.map((p) => arriba(p));
+      proyectos.forEach((p, i) => {
+        const recorrido = Math.min(1, Math.max(0, (alto - lugares[i]) / (alto - sitio) / 0.88));
+        const opacidad = sinMovimiento.matches ? 1 : recorrido * recorrido * (3 - 2 * recorrido);
+        p.style.opacity = opacidad.toFixed(3);
+        p.style.pointerEvents = opacidad < 0.5 ? 'none' : ''; // mientras apenas se ve, el clic es para la de debajo
+      });
+    };
+
     const repasar = () => {
+      aclarar();
       const puestas = apiladas();
       if (altura && performance.now() > ajustando && llegando(puestas)) {
         altura = 0;
