@@ -11,16 +11,18 @@
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/pagina.js"></script>
   <script src="js/demo-fichajes.js"></script>
+  <script src="js/onda.js" defer></script>
   <script src="js/chatbot.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
 
   <header class="cabecera">
-    <nav aria-label="Secciones">
-      <a href="#experiencia" data-en="Experience">Experiencia</a>
+    <a class="marca" href="#inicio">Raúl López</a>
+    <nav aria-label="Secciones" data-en-label="Sections">
       <a href="#proyectos" data-en="Projects">Proyectos</a>
       <a href="#herramientas" data-en="Tools">Herramientas</a>
+      <a href="#experiencia" data-en="Experience">Experiencia</a>
       <a href="#formacion" data-en="Education">Formación</a>
       <a href="#contacto" data-en="Contact">Contacto</a>
     </nav>
@@ -33,23 +35,81 @@
   </header>
 
   <main id="contenido">
-    <section class="portada">
-      <img src="img/profile.jpg" width="1004" height="1600" alt="Foto de Raúl López" data-en-alt="Photo of Raúl López">
-      <div>
+    <section class="agente" id="inicio">
+      <div class="agente-texto">
         <h1>Raúl López</h1>
-        <p class="oficio" data-en="Web developer and designer">Programador y diseñador web</p>
-        <p class="presentacion" data-en="Since I was a child I have paid more attention to the design of websites, environments and video games than to their stories. Today I build with AI tools, automation and APIs.">Desde bien pequeño me he fijado más en los diseños de las webs, entornos y videojuegos que en la propia historia de los mismos. Hoy construyo con herramientas de IA, automatización y APIs.</p>
-        <p class="acciones">
-          <a class="boton" href="docs/cv.pdf" download="CV-Raul-Lopez.pdf" data-en="Download CV">Descargar CV</a>
-          <a class="enlace" href="https://www.linkedin.com/in/raulopezrojo/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="enlace" href="mailto:raul.lopez.rojo97@gmail.com" data-en="Email">Correo</a>
-        </p>
+        <p class="oficio" data-en="Web developer and designer. I build with AI, automation and APIs.">Programador y diseñador web. Construyo con IA, automatización y APIs.</p>
+        <div class="acciones">
+          <button type="button" class="boton" id="agente-hablar" data-en="Talk to my portfolio">Habla con mi portfolio</button>
+          <button type="button" class="boton hueco" id="agente-escribir" data-en="I'd rather type">Prefiero escribir</button>
+        </div>
+        <p class="agente-nota" data-en="The assistant speaks Spanish. The browser will ask for your microphone and may send the audio to its own speech service. This site does not store it.">El navegador te pedirá permiso para usar el micrófono y puede enviar el audio a su propio servicio de voz. Esta web no lo guarda.</p>
+      </div>
+      <div class="agente-visor">
+        <pre id="onda" aria-hidden="true"></pre>
+        <p class="subtitulo" id="subtitulo" lang="es" aria-hidden="true">Pregúntame por mi experiencia, mis proyectos o mi formación.</p>
+      </div>
+    </section>
+
+    <!-- Solo se añade un proyecto con el visto bueno de Raúl. Para añadir otro, copia un <article> completo. -->
+    <section id="proyectos" class="bloque">
+      <h2 data-en="Projects">Proyectos</h2>
+      <article class="proyecto">
+        <div class="proyecto-ruta"><span>~/proyectos/terminal-de-fichajes</span><span>01</span></div>
+        <div class="proyecto-info">
+          <h3 data-en="Time clock terminal">Terminal de fichajes</h3>
+          <p data-en="Clock-in and clock-out from the web, an administration panel with XML export, and a Java desktop application with weekly hours and incidents.">Entrada y salida desde la web, panel de administración con exportación a XML, y aplicación de escritorio en Java con las horas y las incidencias de la semana.</p>
+          <ul class="etiquetas">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Java</li><li>MySQL</li>
+            <li class="conjunto" data-en="👥 Joint work">👥 Trabajo conjunto</li>
+          </ul>
+          <p class="cifra"><b>3</b> <span data-en="roles: employee, administrator and human resources">perfiles: empleado, administrador y recursos humanos</span></p>
+          <button type="button" class="boton" id="abrir-demo" aria-haspopup="dialog" data-en="View demo">Ver demo</button>
+        </div>
+        <img src="img/fichajes.webp" width="1200" height="1001" loading="lazy" alt="Pantalla de la demo con el resumen semanal de fichajes" data-en-alt="Demo screen with the weekly time summary">
+      </article>
+    </section>
+
+    <section id="herramientas" class="bloque">
+      <h2 data-en="Tools and knowledge">Herramientas y conocimientos</h2>
+      <div class="carrusel" id="carrusel">
+        <ul class="cinta"><li><i class="ico make"></i>Make</li><li><i class="ico elevenlabs"></i>ElevenLabs</li><li><i class="ico vscode"></i>Visual Studio Code</li><li><i class="ico claude"></i>Claude</li><li><i class="ico illustrator"></i>Illustrator</li><li><i class="ico photoshop"></i>Photoshop</li><li><i class="ico virtualbox"></i>VirtualBox</li><li><i class="ico netbeans"></i>NetBeans</li><li><i class="ico eclipse"></i>Eclipse</li></ul>
+        <ul class="cinta inversa"><li><i class="ico html"></i>HTML</li><li><i class="ico css"></i>CSS</li><li><i class="ico javascript"></i>JavaScript</li><li><i class="ico php"></i>PHP</li><li><i class="ico java"></i>Java</li><li><i class="ico mysql"></i>MySQL</li></ul>
+      </div>
+      <button type="button" class="demo-texto" id="carrusel-pausa" aria-pressed="false" data-en="Pause the carousel">Pausar el carrusel</button>
+      <div class="saberes">
+        <article>
+          <h3 data-en="From idea to application with AI">De la idea a la aplicación con IA</h3>
+          <p data-en="I describe what I need in plain language, direct the AI while it writes the code, then test and correct until it works.">Explico lo que necesito en lenguaje natural, dirijo a la IA mientras escribe el código, y pruebo y corrijo hasta que funciona.</p>
+        </article>
+        <article>
+          <h3 data-en="APIs and endpoints">APIs y endpoints</h3>
+          <p data-en="Connecting services so that they exchange data.">Conexión de servicios para que intercambien datos entre sí.</p>
+        </article>
+        <article>
+          <h3 data-en="Models and resources">Modelos y recursos</h3>
+          <p data-en="Choosing the right model for each task and keeping its use under control.">Elegir el modelo adecuado para cada tarea y controlar lo que consume.</p>
+        </article>
+        <article>
+          <h3 data-en="Plugins, mods and skills">Plugins, mods y skills</h3>
+          <p data-en="Adapting the tools to the way I work.">Adaptar las herramientas a mi forma de trabajar.</p>
+        </article>
+        <article class="nas">
+          <div>
+            <h3 data-en="NAS servers">Servidores NAS</h3>
+            <p data-en="I use them at work and at home, where I experiment with my own to build projects.">Los utilizo en la empresa y también en casa, donde experimento con el mío para poder realizar proyectos.</p>
+          </div>
+          <ul>
+            <li><i class="ico synology"></i><b>Synology</b><span data-en="At work">En la empresa</span></li>
+            <li><i class="ico ugreen"></i><b>Ugreen</b><span data-en="At home">En casa</span></li>
+          </ul>
+        </article>
       </div>
     </section>
 
     <section id="experiencia" class="bloque">
       <h2 data-en="Experience">Experiencia</h2>
-      <ol class="historial">
+      <ol class="historial trayectoria">
         <li class="actual">
           <p class="fecha" data-en="Currently">Actualmente</p>
           <div><h3>Grupo Loang</h3></div>
@@ -95,85 +155,6 @@
           </div>
         </li>
       </ol>
-    </section>
-
-    <!-- Solo se añade un proyecto con el visto bueno de Raúl. -->
-    <section id="proyectos" class="bloque">
-      <h2 data-en="Projects">Proyectos</h2>
-      <article class="proyecto">
-        <img src="img/fichajes.webp" width="1200" height="1001" loading="lazy" alt="Pantalla de la demo con el resumen semanal de fichajes" data-en-alt="Demo screen with the weekly time summary">
-        <div>
-          <ul class="etiquetas">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Java</li><li>MySQL</li>
-            <li class="conjunto" data-en="👥 Joint work">👥 Trabajo conjunto</li>
-          </ul>
-          <h3 data-en="Time clock terminal">Terminal de fichajes</h3>
-          <p data-en="Clock-in and clock-out from the web, an administration panel with XML export, and a Java desktop application with weekly hours and incidents.">Entrada y salida desde la web, panel de administración con exportación a XML, y aplicación de escritorio en Java con las horas y las incidencias de la semana.</p>
-          <button type="button" class="boton" id="abrir-demo" aria-haspopup="dialog" data-en="View demo">Ver demo</button>
-        </div>
-      </article>
-    </section>
-
-    <section id="herramientas" class="bloque">
-      <h2 data-en="Tools and knowledge">Herramientas y conocimientos</h2>
-      <div class="mosaico">
-        <article class="pieza ancha">
-          <h3 data-en="What I work with">Con lo que trabajo</h3>
-          <ul class="iconos grandes">
-            <li><i class="ico make"></i>Make</li>
-            <li><i class="ico elevenlabs"></i>ElevenLabs</li>
-            <li><i class="ico vscode"></i>Visual Studio Code</li>
-            <li><i class="ico claude"></i>Claude</li>
-          </ul>
-        </article>
-        <article class="pieza media destacada">
-          <h3 data-en="From idea to application with AI">De la idea a la aplicación con IA</h3>
-          <p data-en="I describe what I need in plain language, direct the AI while it writes the code, then test and correct until it works.">Explico lo que necesito en lenguaje natural, dirijo a la IA mientras escribe el código, y pruebo y corrijo hasta que funciona.</p>
-        </article>
-        <article class="pieza media">
-          <h3 data-en="Integrations">Integraciones</h3>
-          <ul class="etiquetas"><li>APIs</li><li>Endpoints</li></ul>
-          <p data-en="Connecting services so that they exchange data.">Conexión de servicios para que intercambien datos entre sí.</p>
-        </article>
-        <article class="pieza media">
-          <h3 data-en="AI management">Gestión de IA</h3>
-          <ul class="etiquetas"><li data-en="Models">Modelos</li><li data-en="Resources">Recursos</li></ul>
-          <p data-en="Choosing the right model for each task and keeping its use under control.">Elegir el modelo adecuado para cada tarea y controlar lo que consume.</p>
-        </article>
-        <article class="pieza media">
-          <h3 data-en="Extending the tools">Ampliar las herramientas</h3>
-          <ul class="etiquetas"><li>Plugins</li><li>Mods</li><li>Skills</li></ul>
-          <p data-en="Adapting the tools to the way I work.">Adaptar las herramientas a mi forma de trabajar.</p>
-        </article>
-        <article class="pieza ancha nas">
-          <div>
-            <h3 data-en="NAS servers">Servidores NAS</h3>
-            <p data-en="I use them at work and at home, where I experiment with my own to build projects.">Los utilizo en la empresa y también en casa, donde experimento con el mío para poder realizar proyectos.</p>
-          </div>
-          <ul>
-            <li><i class="ico synology"></i><b>Synology</b><span data-en="At work">En la empresa</span></li>
-            <li><i class="ico ugreen"></i><b>Ugreen</b><span data-en="At home">En casa</span></li>
-          </ul>
-        </article>
-        <article class="pieza tercio">
-          <h3 data-en="Languages">Lenguajes</h3>
-          <ul class="iconos">
-            <li><i class="ico html"></i>HTML</li><li><i class="ico css"></i>CSS</li><li><i class="ico javascript"></i>JavaScript</li>
-            <li><i class="ico php"></i>PHP</li><li><i class="ico java"></i>Java</li><li><i class="ico mysql"></i>MySQL</li>
-          </ul>
-        </article>
-        <article class="pieza tercio">
-          <h3 data-en="Design and environments">Diseño y entornos</h3>
-          <ul class="iconos">
-            <li><i class="ico illustrator"></i>Illustrator</li><li><i class="ico photoshop"></i>Photoshop</li><li><i class="ico virtualbox"></i>VirtualBox</li>
-            <li><i class="ico netbeans"></i>NetBeans</li><li><i class="ico eclipse"></i>Eclipse</li>
-          </ul>
-        </article>
-        <article class="pieza tercio">
-          <h3 data-en="Off the clock">Fuera del trabajo</h3>
-          <p data-en="Cartoons, anime and above all video games: League of Legends, Valorant and Marvel Rivals, where you need both individual skill and good teamwork.">Dibujos, anime y, sobre todo, videojuegos: League of Legends, Valorant y Marvel Rivals, donde hacen falta habilidad propia y buen juego en equipo.</p>
-        </article>
-      </div>
     </section>
 
     <section id="formacion" class="bloque">
@@ -227,6 +208,15 @@
       </ol>
     </section>
 
+    <section class="bloque sobre">
+      <img src="img/profile.jpg" width="1004" height="1600" loading="lazy" alt="Foto de Raúl López" data-en-alt="Photo of Raúl López">
+      <div>
+        <h2 data-en="About me">Sobre mí</h2>
+        <p data-en="Since I was a child I have paid more attention to the design of websites, environments and video games than to their stories.">Desde bien pequeño me he fijado más en los diseños de las webs, entornos y videojuegos que en la propia historia de los mismos.</p>
+        <p data-en="Off the clock I enjoy cartoons, anime and above all video games: League of Legends, Valorant and Marvel Rivals, where you need both individual skill and good teamwork.">Fuera del trabajo me gustan los dibujos, el anime y, sobre todo, los videojuegos: League of Legends, Valorant y Marvel Rivals, donde hacen falta habilidad propia y buen juego en equipo.</p>
+      </div>
+    </section>
+
     <section id="contacto" class="bloque contacto">
       <h2 data-en="Contact">Contacto</h2>
       <address>
@@ -235,6 +225,7 @@
         <a href="https://www.linkedin.com/in/raulopezrojo/" target="_blank" rel="noopener">linkedin.com/in/raulopezrojo</a>
         <span data-en="Madrid. Native Spanish, English B1.">Madrid. Español nativo, inglés B1.</span>
       </address>
+      <a class="boton" id="descargar-cv" href="docs/cv.pdf" download="CV-Raul-Lopez.pdf" data-en="Download CV">Descargar CV</a>
     </section>
   </main>
 

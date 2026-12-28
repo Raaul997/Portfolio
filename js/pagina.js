@@ -13,6 +13,26 @@
       guardar('tema', raiz.dataset.theme);
     });
 
+    // Carrusel infinito: se repite cada cinta y la copia se oculta a los lectores de pantalla.
+    const carrusel = document.getElementById('carrusel');
+    carrusel.querySelectorAll('.cinta').forEach((cinta) => {
+      const originales = [...cinta.children];
+      for (let i = 0; i < 3; i += 1) {
+        originales.forEach((li) => {
+          const copia = li.cloneNode(true);
+          copia.setAttribute('aria-hidden', 'true');
+          cinta.append(copia);
+        });
+      }
+    });
+    document.getElementById('carrusel-pausa').addEventListener('click', (e) => {
+      const parado = carrusel.classList.toggle('parado');
+      e.currentTarget.setAttribute('aria-pressed', String(parado));
+    });
+
+    new IntersectionObserver(([e]) => raiz.classList.toggle('en-portada', e.isIntersecting), { rootMargin: '-120px 0px 0px' })
+      .observe(document.getElementById('agente-hablar'));
+
     const boton = document.getElementById('idioma');
     const textos = [...document.querySelectorAll('[data-en]')].map((el) => ({ el, es: el.textContent, en: el.dataset.en }));
     const atributos = [

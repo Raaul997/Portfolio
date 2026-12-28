@@ -8,6 +8,8 @@ Cada respuesta tiene este formato:
 - `Pregunta:` texto del botón de sugerencia (opcional).
 - `Claves:` palabras o frases que activan la respuesta, separadas por comas. Da igual poner tildes o mayúsculas.
 - `Audio:` archivo grabado dentro de la carpeta `audio` (opcional). Si falta, lee el texto la voz del navegador.
+- `Seccion:` parte de la página a la que lleva al visitante: `proyectos`, `herramientas`, `experiencia`, `formacion` o `contacto` (opcional).
+- `Abre:` `abrir-demo` abre la demo de fichajes y `descargar-cv` descarga el currículum (opcional).
 - Después, el texto de la respuesta.
 
 Si dos respuestas encajan igual de bien, gana la que está más abajo: pon primero las generales y después las concretas.
@@ -40,30 +42,35 @@ Soy Raúl López, programador y diseñador web de Madrid. Desde pequeño me he f
 Pregunta: ¿Dónde has trabajado?
 Claves: experiencia, trabajo, trabajado, donde has trabajado, laboral, empleo, empresa, empresas, carrera, trayectoria, puesto
 Audio:
+Seccion: experiencia
 
 Actualmente trabajo en Grupo Loang. Antes fui teleoperador y gestor de siniestros en Ocaso, y preimpresor, maquetador y diseñador en Alba Digital. También pasé por NWC10 LAB, la Gira Coca-Cola y Factum IT.
 
 ## actualidad
 Claves: actualmente, actual, trabajo actual, trabajas ahora, trabaja ahora, donde trabajas, donde trabaja, loang, grupo loang, desde cuando, ahora mismo
 Audio:
+Seccion: experiencia
 
 Actualmente trabajo en Grupo Loang.
 
 ## ocaso
 Claves: ocaso, siniestros, teleoperador, seguros
 Audio:
+Seccion: experiencia
 
 En Ocaso fui teleoperador y gestor de siniestros, de junio a noviembre de 2025. También contaban conmigo cuando fallaba la aplicación interna, para informar del error técnico.
 
 ## alba-digital
 Claves: alba, alba digital, imprenta, preimpresor, maquetador
 Audio:
+Seccion: experiencia
 
 En Alba Digital trabajé de 2020 a 2023 como preimpresor, maquetador y diseñador. Toqué todas las áreas de una imprenta, incluido el trato con el cliente.
 
 ## primeros-trabajos
 Claves: nwc10, muchacomida, coca cola, factum, primer trabajo, primeros trabajos
 Audio:
+Seccion: experiencia
 
 En 2016 fui asistente de desarrollo en Factum IT y técnico auxiliar informático en la Gira Coca-Cola. En 2019 fui maquetador web en NWC10 LAB, también con trato con clientes.
 
@@ -71,18 +78,21 @@ En 2016 fui asistente de desarrollo en Factum IT y técnico auxiliar informátic
 Pregunta: ¿Qué has estudiado?
 Claves: formacion, estudios, estudiado, estudiaste, estudias, titulo, titulos, titulacion, curso, cursos, grado, academica, carrera universitaria
 Audio:
+Seccion: formacion
 
 En 2026 terminé el grado superior de Desarrollo de Aplicaciones Web en iFP. Antes cursé primero de Desarrollo de Aplicaciones Multiplataforma. También tengo formación en diseño web, preimpresión digital, y microsistemas y redes.
 
 ## desarrollo-aplicaciones
 Claves: daw, dam, ifp, el lago, aplicaciones web, multiplataforma, grado superior
 Audio:
+Seccion: formacion
 
 En 2025 cursé primero de Desarrollo de Aplicaciones Multiplataforma en el I.E.S. El Lago, y en 2026 terminé Desarrollo de Aplicaciones Web en iFP.
 
 ## otros-cursos
 Claves: deusto, ponce de leon, ceronicex, tomillo, preimpresion, redes, microsistemas, diseño web
 Audio:
+Seccion: formacion
 
 Estudié Programación y Diseño Web en Deusto Formación, Preimpresión Digital en Ponce de León, y Microsistemas y Redes en Fundación Tomillo. También hice un curso de cinco meses de publicación web en CERONICEX.
 
@@ -90,6 +100,7 @@ Estudié Programación y Diseño Web en Deusto Formación, Preimpresión Digital
 Pregunta: ¿Qué herramientas usas?
 Claves: herramientas, programas, software, aplicaciones usas, utilizas, make, eleven labs, elevenlabs, once labs, visual studio, visual studio code, vscode, claude, automatizacion, automatizar
 Audio:
+Seccion: herramientas
 
 Trabajo con Make para automatizar, ElevenLabs para voz, Visual Studio Code para programar y Claude como inteligencia artificial. También manejo Illustrator y Photoshop.
 
@@ -97,18 +108,21 @@ Trabajo con Make para automatizar, ElevenLabs para voz, Visual Studio Code para 
 Pregunta: ¿Cómo trabajas con la IA?
 Claves: ia, inteligencia artificial, modelos, recursos, gestion de modelos, prompts, crear aplicaciones con ia
 Audio:
+Seccion: herramientas
 
 Explico lo que necesito en lenguaje natural, dirijo a la IA mientras escribe el código, y pruebo y corrijo hasta que funciona. También elijo el modelo adecuado para cada tarea y controlo los recursos que consume.
 
 ## apis
 Claves: api, apis, endpoint, endpoints, integraciones, integracion, conectar servicios
 Audio:
+Seccion: herramientas
 
 Sé trabajar con APIs y endpoints para conectar servicios y que intercambien datos entre sí.
 
 ## plugins
 Claves: plugin, plugins, mod, mods, skill, skills, extensiones
 Audio:
+Seccion: herramientas
 
 Gestiono plugins, mods y skills para ampliar las herramientas y adaptarlas a mi forma de trabajar.
 
@@ -116,31 +130,36 @@ Gestiono plugins, mods y skills para ampliar las herramientas y adaptarlas a mi 
 Pregunta: ¿Qué sabes de NAS?
 Claves: nas, synology, ugreen, servidor, servidores, almacenamiento
 Audio:
+Seccion: herramientas
 
 Trabajo con servidores NAS. En la empresa utilizo Synology. En casa tengo un Ugreen, con el que experimento para poder realizar proyectos.
 
 ## lenguajes
 Claves: lenguajes, lenguaje de programacion, lenguajes de programacion, programar, programas en, codigo, html, css, javascript, php, java, mysql, bases de datos
 Audio:
+Seccion: herramientas
 
 Conozco HTML, CSS, JavaScript, PHP, Java y MySQL. Sigo aprendiendo siempre.
 
 ## diseno
 Claves: diseño, diseñador, illustrator, photoshop, maquetacion
 Audio:
+Seccion: herramientas
 
 El diseño es mi punto de partida. Trabajé como maquetador y diseñador en una imprenta, y manejo Illustrator y Photoshop.
 
 ## proyectos
 Pregunta: ¿Qué proyectos has hecho?
-Claves: proyecto, proyectos, portfolio, porfolio, trabajos realizados, demo
+Claves: proyecto, proyectos, portfolio, porfolio, trabajos realizados
 Audio:
+Seccion: proyectos
 
 Puedes ver el terminal de fichajes, un trabajo conjunto con una demo que puedes probar en esta página. Iré añadiendo más proyectos poco a poco.
 
 ## terminal-fichajes
-Claves: fichaje, fichajes, fichar, terminal, terminal de fichajes, proyecto terminal de fichajes, demo de fichajes, con quien lo hiciste
+Claves: fichaje, fichajes, fichar, terminal, terminal de fichajes, proyecto terminal de fichajes, con quien lo hiciste
 Audio:
+Seccion: proyectos
 
 El terminal de fichajes es un trabajo conjunto. Registra entradas y salidas desde la web, y tiene un panel de administración y una aplicación de escritorio en Java con el resumen semanal. En la sección de proyectos puedes probar una demo con datos inventados.
 
@@ -158,10 +177,27 @@ Me gustan los dibujos, el anime y, sobre todo, los videojuegos. Juego a League o
 
 ## contacto
 Pregunta: ¿Cómo te contacto?
-Claves: contacto, contactar, contacto contigo, correo, email, telefono, llamar, linkedin, escribirte, contratar, contratarte, curriculum, cv
+Claves: contacto, contactar, contacto contigo, correo, email, telefono, llamar, linkedin, escribirte, contratar, contratarte
 Audio:
+Seccion: contacto
 
 Puedes escribirme por correo o por LinkedIn. Tienes los enlaces, el teléfono y el currículum para descargar en esta misma página.
+
+## abrir-demo
+Claves: demo, ver demo, abre la demo, abrir demo, enseñame la demo, demo de fichajes
+Audio:
+Seccion: proyectos
+Abre: abrir-demo
+
+Aquí tienes la demo del terminal de fichajes. Puedes fichar, ver los registros y revisar la semana. Todos los datos son inventados.
+
+## descargar-cv
+Claves: curriculum, cv, descargar cv, descargar curriculum, descarga tu curriculum
+Audio:
+Seccion: contacto
+Abre: descargar-cv
+
+Te descargo mi currículum en PDF.
 
 ## ubicacion
 Claves: donde vives, donde vive, donde eres, ciudad, madrid, ubicacion, de donde
