@@ -42,22 +42,26 @@
       document.querySelectorAll('.terminal video').forEach((v) => vigia.observe(v));
     }
 
-    // Proyectos apilados: cada uno se queda fijo y el siguiente lo tapa.
-    // Si uno es más alto que la pantalla, se fija al llegar a su final para poder leerlo entero.
-    const proyectos = [...document.querySelectorAll('.pila > .proyecto')];
-    proyectos.forEach((p, i) => p.style.setProperty('--orden', i));
-    const medidor = new ResizeObserver((entradas) => {
-      entradas.forEach((e) => e.target.style.setProperty('--alto', `${e.target.offsetHeight}px`));
-    });
-    proyectos.forEach((p) => medidor.observe(p));
+    // Archivador de proyectos: todas las carpetas miden lo mismo que la más alta, para que encajen al taparse.
     const seccion = document.getElementById('proyectos');
     const cabeza = seccion.querySelector('.cabeza');
-    seccion.querySelector('.pila').style.setProperty('--cuantos', proyectos.length);
-    new ResizeObserver(() => seccion.style.setProperty('--cabeza', `${cabeza.offsetHeight}px`)).observe(cabeza);
-    // Solo lleva fondo cuando está fija, para no tapar el número grande de detrás.
-    const fijar = () => cabeza.classList.toggle('fija', cabeza.getBoundingClientRect().top <= 65);
-    document.addEventListener('scroll', fijar, { passive: true });
-    fijar();
+    const pila = seccion.querySelector('.pila');
+    const proyectos = [...pila.querySelectorAll('.proyecto')];
+    seccion.style.setProperty('--cuantos', proyectos.length);
+    proyectos.forEach((p, i) => p.style.setProperty('--orden', i));
+    const medir = () => {
+      seccion.style.setProperty('--cabeza', `${cabeza.offsetHeight}px`);
+      pila.classList.add('midiendo');
+      const alta = Math.max(...proyectos.map((p) => p.offsetHeight));
+      pila.classList.remove('midiendo');
+      seccion.style.setProperty('--alta', `${alta}px`);
+      // Si la carpeta no cabe entera en la pantalla, se muestran una debajo de otra.
+      const pestana = proyectos[0].querySelector('.pestana').offsetHeight;
+      seccion.classList.toggle('sin-apilar', 74 + cabeza.offsetHeight + pestana + alta > window.innerHeight);
+    };
+    const medidor = new ResizeObserver(medir);
+    [cabeza, ...pila.querySelectorAll('.proyecto-info')].forEach((el) => medidor.observe(el));
+    window.addEventListener('resize', medir);
 
     // Menú vertical de móvil
     const menu = document.getElementById('menu');

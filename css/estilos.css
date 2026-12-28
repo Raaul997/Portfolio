@@ -8,13 +8,13 @@
 [data-theme="dark"], [data-theme="light"] .contraste {
   --fondo: #0d0d0f; --pieza: #151517; --pieza-alta: #212123; --linea: #333331;
   --texto: #f5f2ea; --suave: #a8a69f; --acento: #ff3c14; --sobre-acento: #0d0d0f; --hablado: #5c2415;
-  --icono: var(--acento); --fantasma: #18181a; --sombra: #0003;
+  --icono: var(--acento); --fantasma: #18181a;
   color-scheme: dark;
 }
 [data-theme="light"], [data-theme="dark"] .contraste {
   --fondo: #f5f5f3; --pieza: #fff; --pieza-alta: #e7e7e3; --linea: #cfcfca;
   --texto: #161616; --suave: #5a5a57; --acento: #cf2b07; --sobre-acento: #fff; --hablado: #ffd3c7;
-  --icono: var(--texto); --fantasma: #e9e9e5; --sombra: #0000000d;
+  --icono: var(--texto); --fantasma: #e9e9e5;
   color-scheme: light;
 }
 
@@ -96,17 +96,20 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
 #proyectos { position: relative; overflow: clip; }
 #proyectos::before { content: "01"; position: absolute; top: -.05em; right: max(1rem, (100vw - 76rem) / 2); font: 700 clamp(12rem, 30vw, 26rem)/1 var(--mono); letter-spacing: -.08em; color: var(--fantasma); } /* número fantasma */
 #proyectos > * { position: relative; }
-/* El rótulo y el título se quedan fijos bajo el menú mientras pasan los proyectos. --cabeza la mide js/pagina.js. */
-#proyectos { --cabeza: 8rem; }
-#proyectos > .cabeza { position: sticky; top: 4rem; z-index: 1; padding-block: .9rem 1rem; }
-.cabeza.fija { background: var(--fondo); }
+/* Archivador: el título y las carpetas se quedan fijos bajo el menú. Cada proyecto tapa al anterior y las
+   pestañas quedan en una misma fila. --cabeza, --alta y --cuantos las pone js/pagina.js. */
+#proyectos { --cabeza: 8rem; --alta: 36rem; --paso: 2.6rem; --hueco: calc(.6rem + var(--paso) + var(--alta)); padding-bottom: 2rem; }
+#proyectos > .cabeza { position: sticky; top: 4rem; padding-block: .9rem 1rem; margin-bottom: var(--hueco); } /* el margen hace que se suelte a la vez que las carpetas */
 .cabeza .rotulo { margin-bottom: .75rem; }
-.cabeza h2 { margin: 0; font-size: min(clamp(2.4rem, 6vw, 4.5rem), 9svh); }
-/* Carpetas: cada proyecto se queda fijo debajo y el siguiente lo tapa, dejando a la vista las pestañas anteriores. */
-.pila { --paso: 2.5rem; --tope: calc(4.6rem + var(--cabeza) + var(--paso)); --carta: clamp(17rem, 100svh - var(--tope) - (var(--cuantos, 1) - 1) * var(--paso) - 1rem, 38.5rem); padding-top: 1.75rem; }
-.proyecto { position: sticky; top: min(var(--tope) + var(--orden, 0) * var(--paso), 100svh - var(--alto, 0px) - 1rem); display: grid; grid-template-columns: 1fr auto; gap: 0 3rem; align-items: center; margin-top: var(--paso); padding: 1.5rem 2.25rem; background: var(--pieza); border: 1px solid var(--linea); border-radius: var(--radio); box-shadow: 0 -14px 40px var(--sombra); min-height: var(--carta); }
+:where(.cabeza) h2 { margin: 0; font-size: min(clamp(2.4rem, 6vw, 4.5rem), 9svh); }
+.pila { --tope: calc(4.6rem + var(--cabeza) + var(--paso)); --carta: clamp(17rem, 100svh - var(--tope) - 1rem, 36rem); margin-top: calc(-1 * var(--hueco)); padding-top: 1.75rem; }
+.pila::after { content: ""; display: block; height: 15svh; } /* el último proyecto aguanta un poco antes de irse */
+.proyecto { position: sticky; top: var(--tope); display: grid; grid-template-columns: 1fr auto; gap: 0 3rem; align-items: center; margin-top: var(--paso); padding: 1.5rem 2.25rem; background: var(--pieza); border: 1px solid var(--linea); border-radius: var(--radio); min-height: max(var(--carta), var(--alta)); }
+.pila.midiendo .proyecto { min-height: var(--carta); }
 .proyecto + .proyecto { margin-top: 45svh; } /* recorrido hasta que llega el siguiente */
-.pestana { position: absolute; bottom: 100%; left: calc(-1px + var(--orden, 0) * 13.5rem); display: flex; align-items: center; gap: .7rem; height: var(--paso); max-width: 100%; padding: 0 1.2rem; background: var(--pieza); border: 1px solid var(--linea); border-bottom: 0; border-radius: var(--radio) var(--radio) 0 0; font: .85rem var(--mono); white-space: nowrap; margin-bottom: -1px; }
+.sin-apilar > .cabeza, .sin-apilar .proyecto { position: relative !important; top: 0 !important; } /* pantallas donde no caben */
+.pestana { --ancho: 15.2rem; position: absolute; bottom: 100%; left: calc(-1px + var(--orden, 0) * min(var(--ancho) + .35rem, (100% + 2px - var(--ancho)) / max(var(--cuantos, 1) - 1, 1))); display: flex; align-items: center; gap: .7rem; width: var(--ancho); height: var(--paso); padding: 0 1.1rem; background: var(--pieza); border: 1px solid var(--linea); border-bottom: 0; border-radius: var(--radio) var(--radio) 0 0; font: .82rem var(--mono); white-space: nowrap; margin-bottom: -1px; }
+.pestana span { overflow: hidden; text-overflow: ellipsis; }
 .pestana b { color: var(--acento); }
 .proyecto:hover, .proyecto:hover .pestana { border-color: var(--acento); }
 .proyecto:first-child { border-top-left-radius: 0; }
@@ -268,11 +271,10 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
 
 @container (max-width: 30rem) { .terminal span + span { display: none; } }
 @media (max-height: 45rem) { /* portátiles: menos alto por carpeta */
-  .pila { --paso: 2.1rem; }
+  #proyectos { --paso: 2.1rem; }
   .proyecto { padding-block: 1.1rem; }
   .proyecto-numero, .cifra { display: none; }
 }
-@media (max-height: 34rem) { #proyectos > .cabeza, .proyecto { position: relative; top: 0; } } /* móvil apaisado: sin sitio para apilar */
 @media (max-width: 60rem) {
   .cabecera nav { display: none; }
   .ajustes { margin-left: auto; }
@@ -289,7 +291,8 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
   .agente .boton { flex: 1 1 100%; }
   .bloque { padding-block: 3.5rem; }
   .proyecto, .saberes, .saberes .nas, .sobre { grid-template-columns: 1fr; }
-  .pila { --paso: 2.3rem; padding-top: 1rem; }
+  #proyectos { --paso: 2.3rem; }
+  .pila { padding-top: 1rem; }
   .proyecto { gap: 1rem; padding: .9rem 1.1rem 1.1rem; align-content: start; }
   .proyecto-numero, .cifra { display: none; } /* la carpeta entera debe caber en la pantalla */
   .proyecto-info { gap: .65rem; }
@@ -298,8 +301,7 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
   .proyecto .boton { padding: .6rem 1.1rem; }
   .etiquetas { gap: .3rem; }
   .etiquetas li { padding: .1rem .55rem; font-size: .82rem; }
-  .cabeza h2 { font-size: 2rem; }
-  .pestana { left: calc(-1px + var(--orden, 0) * 3.9rem); }
+  :where(.cabeza) h2 { font-size: 2rem; }
   .terminal { order: -1; justify-self: center; width: min(100%, clamp(6.5rem, 100svh - 33.5rem, 26svh) * 1.197); }
   .terminal figcaption { display: none; }
   .terminal img { filter: none; } /* sin ratón no hay hover */
@@ -371,7 +373,7 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
   .fecha { font-size: 8.5pt; text-align: left !important; } .historial div p { margin-top: .04cm; max-width: none; }
   #proyectos { overflow: visible; }
   .pestana { display: none; }
-  .pila { padding: 0; } .proyecto { display: block; position: static; min-height: 0; margin: 0 !important; padding: 0; background: none; border: 0; box-shadow: none; break-inside: avoid; } .proyecto-info { gap: .12cm; }
+  #proyectos > .cabeza { position: static; margin: 0; padding: 0; } .pila { margin: 0; padding: 0; } .pila::after { display: none; } .proyecto { display: block; position: static; min-height: 0; margin: 0 !important; padding: 0; background: none; border: 0; box-shadow: none; break-inside: avoid; } .proyecto-info { gap: .12cm; }
   .etiquetas li { font-size: 8pt; border: 1px solid var(--linea); }
   .carrusel { margin: 0; gap: .1cm; overflow: visible; } .cinta { width: auto; flex-wrap: wrap; } .cinta li { display: flex; align-items: center; width: auto; height: auto; border: 0; margin: 0 .45cm .05cm 0; font-size: 8.5pt; gap: .15cm; } .ico, .cinta .ico { width: .42cm; height: .42cm; }
   .saberes { column-gap: .6cm; margin-top: .15cm; } .saberes > article { padding: .12cm 0; border: 0; break-inside: avoid; } .saberes h3 { margin: 0; } .saberes .nas { gap: .6cm; }
