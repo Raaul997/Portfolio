@@ -90,9 +90,15 @@
       const alto = window.innerHeight;
       const sitio = seccion.classList.contains('sin-apilar') ? alto * 0.4 : parseFloat(getComputedStyle(proyectos[0]).top);
       const lugares = proyectos.map((p) => arriba(p));
+      const alta = proyectos[0].offsetHeight;
+      const tapado = (y) => (sitio + alta - y) / alta; // parte de la carpeta colocada que tapa la que sube
+      const inicio = Math.min(0, tapado(alto)); // recién asomada por abajo
       proyectos.forEach((p, i) => {
-        const recorrido = Math.min(1, Math.max(0, (alto - lugares[i]) / (alto - sitio) / 0.88));
-        const opacidad = sinMovimiento.matches ? 1 : recorrido * recorrido * (3 - 2 * recorrido);
+        const t = tapado(lugares[i]);
+        // Al tapar un cuarto ya pasa del 75 % de opacidad; el resto lo gana hasta tapar dos tercios.
+        const antes = Math.min(1, Math.max(0, (t - inicio) / (0.25 - inicio)));
+        const despues = Math.min(1, Math.max(0, (t - 0.25) / 0.4));
+        const opacidad = sinMovimiento.matches ? 1 : 0.78 * antes + 0.22 * despues * (2 - despues);
         p.style.opacity = opacidad.toFixed(3);
         p.style.pointerEvents = opacidad < 0.5 ? 'none' : ''; // mientras apenas se ve, el clic es para la de debajo
       });

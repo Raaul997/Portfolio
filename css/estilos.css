@@ -104,7 +104,7 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
 :where(.cabeza) h2 { margin: 0; font-size: min(clamp(2.4rem, 6vw, 4.5rem), 9svh); }
 .pila { isolation: isolate; --tope: calc(4.6rem + var(--cabeza) + var(--paso)); --carta: clamp(17rem, 100svh - var(--tope) - 1rem, 36rem); margin-top: calc(-1 * var(--hueco)); padding-top: 1.75rem; }
 .pila::after { content: ""; display: block; height: 15svh; } /* el último proyecto aguanta un poco antes de irse */
-.proyecto { position: sticky; top: var(--tope); display: grid; grid-template-columns: 1fr auto; gap: 0 3rem; align-items: center; margin-top: var(--paso); padding: 1.5rem 2.25rem; background: var(--pieza); border: 1px solid var(--linea); border-radius: var(--radio); min-height: max(var(--carta), var(--alta)); transition: opacity .2s ease-out; }
+.proyecto { position: sticky; top: var(--tope); display: grid; grid-template-columns: 1fr auto; gap: 0 3rem; align-items: center; margin-top: var(--paso); padding: 1.5rem 2.25rem; background: var(--pieza); border: 1px solid var(--linea); border-radius: var(--radio); min-height: max(var(--carta), var(--alta)); transition: opacity .3s ease-out; }
 .pila.midiendo .proyecto { min-height: var(--carta); }
 .proyecto + .proyecto { margin-top: max(15svh, 45svh - max(var(--cuantos, 1) - 3, 0) * 10svh); } /* recorrido hasta que llega el siguiente */
 .sin-apilar > .cabeza, .sin-apilar .proyecto { position: relative !important; top: 0 !important; } /* pantallas donde no caben */
