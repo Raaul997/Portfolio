@@ -11,6 +11,11 @@
   const subtitulo = $('subtitulo');
   const Reconocimiento = window.SpeechRecognition || window.webkitSpeechRecognition;
 
+  // Únicos sitios de la página a los que puede llevar una respuesta, y únicos botones que puede pulsar.
+  const SECCIONES = ['inicio', 'proyectos', 'herramientas', 'conocimientos', 'nas', 'experiencia', 'formacion', 'sobre-mi', 'contacto'];
+  const BOTONES = ['abrir-demo', 'descargar-cv'];
+  const LARGO_MAXIMO = 200; // también para lo que llega del micrófono
+
   let respuestas = null;
   let conVoz = false;
   let conversando = false; // conversación por micrófono: escucha, responde y vuelve a escuchar
@@ -181,7 +186,8 @@
     minimizar();
   };
 
-  const preguntar = async (texto, respuesta) => {
+  const preguntar = async (dicho, respuesta) => {
+    const texto = dicho.slice(0, LARGO_MAXIMO);
     callar();
     burbuja(texto, 'mio');
     if (!await cargar()) return terminarConversacion();
@@ -195,13 +201,14 @@
 
   // El agente lleva al visitante a la parte de la página de la que habla.
   const acompanar = (r) => {
-    if (r.seccion) document.getElementById(r.seccion)?.scrollIntoView();
-    if (r.abre) document.getElementById(r.abre)?.click();
+    if (SECCIONES.includes(r.seccion)) document.getElementById(r.seccion)?.scrollIntoView();
+    if (BOTONES.includes(r.abre)) document.getElementById(r.abre)?.click();
   };
 
   // ---------- Voz ----------
   const callar = () => {
     turno += 1;
+    silenciar();
     if (audio) { audio.pause(); audio = null; }
     if (window.speechSynthesis) speechSynthesis.cancel();
     mensajes.querySelectorAll('.leyendo').forEach((s) => s.classList.remove('leyendo'));
@@ -245,11 +252,53 @@
         if (audio !== el) return;
         analizador.getByteTimeDomainData(datos);
         const media = Math.sqrt(datos.reduce((t, v) => t + ((v - 128) / 128) ** 2, 0) / datos.length);
-        nivel(Math.min(1, media * 5));
+        nivel(media < 0.012 ? 0 : Math.min(1, media * 5)); // por debajo es silencio
         requestAnimationFrame(leerNivel);
       };
       leerNivel();
     } catch { /* sin medidor, la esfera se mueve sola */ }
+  };
+
+  // La voz del navegador no deja medir su volumen, así que se calcula palabra a palabra:
+  // sube y baja con cada sílaba y se queda en cero en los espacios y en las pausas.
+  let ritmo = 72; // milisegundos por letra; se corrige con lo que tarda cada frase
+  let boca = null; // palabra que se está diciendo
+  let relojes = [];
+  const silabas = (p) => (p.match(/[aeiouáéíóúü]+/gi) || ['']).length;
+  const animar = () => {
+    if (!boca) return;
+    const avance = (performance.now() - boca.inicio) / boca.dura;
+    if (avance >= 1) { boca = null; nivel(0); return; }
+    nivel(boca.fuerza * Math.abs(Math.sin(Math.PI * boca.silabas * avance)));
+    requestAnimationFrame(animar);
+  };
+  const pronunciar = (palabra) => {
+    const letras = palabra.replace(/[^\p{L}\p{N}]/gu, '');
+    if (!letras) return;
+    const parada = !boca;
+    boca = {
+      inicio: performance.now(),
+      dura: Math.max(110, letras.length * ritmo * 0.85),
+      silabas: silabas(letras),
+      fuerza: Math.min(1, 0.45 + letras.length * 0.06), // las palabras largas mueven más
+    };
+    if (parada) animar();
+  };
+  const silenciar = () => {
+    relojes.forEach(clearTimeout);
+    relojes = [];
+    boca = null;
+    nivel(0);
+  };
+  // Para las voces que no avisan de cada palabra: reparte la frase según sus letras.
+  const PAUSA = { ',': 3, ';': 4, ':': 4 };
+  const pesoDe = (p) => p.length + 1 + (PAUSA[p.at(-1)] || 0);
+  const estimar = (frase) => {
+    let espera = 60;
+    frase.trim().split(/\s+/).forEach((p) => {
+      relojes.push(setTimeout(() => pronunciar(p), espera));
+      espera += pesoDe(p) * ritmo;
+    });
   };
 
   const vozEspanola = () => {
@@ -272,10 +321,28 @@
       // Algunos navegadores sin voces instaladas no avisan del fallo.
       let empezo = false;
       const espera = setTimeout(() => { if (mio === turno) fin(sinVoz); }, 5000);
-      u.onstart = () => { empezo = true; clearTimeout(espera); if (mio === turno) { frases[i].classList.add('leyendo'); subtitulo.textContent = frases[i].textContent; } };
-      u.onboundary = () => nivel(1); // un impulso por palabra
+      const frase = frases[i].textContent;
+      let desde = 0;
+      let avisa = false;
+      u.onstart = () => {
+        empezo = true;
+        desde = performance.now();
+        clearTimeout(espera);
+        if (mio === turno) estimar(frase);
+        if (mio === turno) { frases[i].classList.add('leyendo'); subtitulo.textContent = frases[i].textContent; }
+      };
+      u.onboundary = (ev) => {
+        if (mio !== turno || (ev.name && ev.name !== 'word')) return;
+        if (!avisa) { avisa = true; silenciar(); } // la voz marca las palabras: sobra la estimación
+        pronunciar(frase.slice(ev.charIndex).match(/^\S+/)?.[0] || '');
+      };
       u.onend = () => {
         clearTimeout(espera);
+        if (mio === turno) silenciar();
+        if (empezo && mio === turno) {
+          const peso = frase.trim().split(/\s+/).reduce((n, p) => n + pesoDe(p), 0);
+          ritmo = Math.min(110, Math.max(45, (performance.now() - desde) / peso));
+        }
         if (empezo) siguiente(i + 1);
         else if (mio === turno) fin(sinVoz);
       };

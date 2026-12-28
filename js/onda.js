@@ -22,13 +22,13 @@
 
   let visible = true;
   let voz = 0; // amplitud suavizada
-  let impulso = 0; // último volumen recibido
+  let volumen = 0; // volumen de lo que se está diciendo: 0 en las pausas
   let giro = 0.6;
   let vuelco = 0;
   let antes = 0;
   let color = '#ff3c14';
 
-  document.documentElement.addEventListener('voz', (e) => { impulso = Math.max(impulso, e.detail); });
+  document.documentElement.addEventListener('voz', (e) => { volumen = e.detail; });
   const leerColor = () => { color = getComputedStyle(lienzo).color; };
   new MutationObserver(leerColor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -43,7 +43,7 @@
     // Núcleo
     const luz = ctx.createRadialGradient(W / 2, W / 2, 0, W / 2, W / 2, R * (0.55 + voz * 0.35));
     luz.addColorStop(0, color);
-    luz.addColorStop(1, 'transparent');
+    luz.addColorStop(1, color.replace('rgb(', 'rgba(').replace(')', ', 0)')); // «transparent» ensucia de gris el fondo claro
     ctx.globalAlpha = 0.3 + voz * 0.4;
     ctx.fillStyle = luz;
     ctx.fillRect(0, 0, W, W);
@@ -98,13 +98,11 @@
     const modo = document.documentElement.dataset.agente || '';
     // Giro lento e irregular: acelera, frena y a veces casi se detiene.
     const deriva = 0.1 + 0.09 * Math.sin(t * 0.31) + 0.07 * Math.sin(t * 0.83 + 1) + 0.05 * Math.sin(t * 1.7 + 2);
-    giro += dt * (deriva + voz * 0.5);
+    // Mientras habla solo la mueve la voz: en las pausas se queda casi quieta.
+    giro += dt * (modo === 'voz' ? deriva * 0.1 + voz * 0.9 : deriva);
     vuelco = 0.28 * Math.sin(t * 0.13) + 0.12 * Math.sin(t * 0.37);
-    // Algunas voces no avisan de cada palabra: se añade un pulso propio.
-    const propio = modo === 'voz' ? 0.3 + 0.3 * Math.abs(Math.sin(t * 6.1) * Math.sin(t * 2.3)) : 0;
-    impulso *= Math.exp(-dt * 5);
-    const meta = modo === 'voz' ? Math.min(1, propio + impulso * 0.6) : 0;
-    voz += (meta - voz) * Math.min(1, dt * (meta > voz ? 14 : 5));
+    const meta = modo === 'voz' ? volumen : 0;
+    voz += (meta - voz) * Math.min(1, dt * (meta > voz ? 24 : 18));
     dibujar(t);
   };
 

@@ -21,3 +21,14 @@ Todo lo que hay en este repositorio es público. No subas datos privados, de cli
 ## Créditos
 
 Iconos de Simple Icons y Devicon. Las marcas pertenecen a sus propietarios. Tipografías Onest y JetBrains Mono, con licencia OFL.
+
+## Seguridad
+
+La web son archivos estáticos: no hay servidor propio, base de datos, cuentas, claves ni cookies. Por eso no hace falta ningún endpoint, y no añadirlos es parte de la protección.
+
+- La política CSP de `index.html` lo prohíbe todo salvo los archivos de la propia web. Si un cambio necesita algo externo, hay que permitirlo ahí a propósito.
+- Lo que escribe o dice el visitante se trata siempre como texto (`textContent`), se corta a 200 caracteres y no se envía a ningún sitio. No usar `innerHTML`: el navegador lo bloquea.
+- El chatbot solo puede ir a las secciones y pulsar los botones de las listas `SECCIONES` y `BOTONES` de `js/chatbot.js`.
+- La web no se muestra dentro de páginas ajenas.
+- El reconocimiento de voz lo hace el navegador, que puede enviar el audio a su propio servicio. La web no lo guarda.
+- El repositorio es público: no subir documentos con datos personales, contraseñas ni información de clientes. Lo borrado sigue en el historial.

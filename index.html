@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Solo se permite contenido de esta misma web: ninguna conexión con servicios externos. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <!-- Todo está prohibido salvo los archivos de esta misma web: ni código incrustado, ni conexiones externas, ni HTML creado desde texto. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
   <title>Raúl López | Currículum web</title>
   <meta name="description" content="Currículum web de Raúl López: desarrollo y diseño web, automatización e inteligencia artificial.">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
@@ -41,7 +42,7 @@
         <h1>Raúl López</h1>
         <p class="oficio">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M13.5 4l-3 16"/></svg>
-          <span class="oficio-fijo" data-en="Web, AI and automation developer">Desarrollador web, de IA y de automatizaciones</span>
+          <span class="oficio-fijo" data-en="Web, agent and automation developer">Desarrollador web, de agentes y de automatizaciones</span>
           <span class="oficio-escrito" id="escrito" aria-hidden="true"></span>
         </p>
         <div class="acciones">
@@ -56,13 +57,15 @@
       </div>
     </section>
 
-    <!-- Solo se añade un proyecto con el visto bueno de Raúl. Para añadir otro, copia un <article> completo. -->
+    <!-- Solo se añade un proyecto con el visto bueno de Raúl. Para añadir otro, copia un <article> completo dentro de .pila: se apilan solos. -->
     <section id="proyectos" class="bloque">
       <p class="rotulo"><span>[ sec.01 ]</span><span data-en="1 project">1 proyecto</span></p>
       <h2><i class="ico s-proyectos"></i><span data-en="Projects">Proyectos</span></h2>
+      <div class="pila">
       <article class="proyecto" id="terminal-de-fichajes">
+        <p class="pestana"><b>01</b><span>terminal-de-fichajes</span></p>
         <div class="proyecto-info">
-          <p class="proyecto-numero">01 / 2025</p>
+          <p class="proyecto-numero">2025</p>
           <h3 data-en="Time clock terminal">Terminal de fichajes</h3>
           <p class="cifra"><b>3</b> <span data-en="roles: employee, administrator and human resources">perfiles: empleado, administrador y recursos humanos</span></p>
           <p data-en="Clock-in and clock-out from the web, an administration panel with XML export, and a Java desktop application with weekly hours and incidents.">Entrada y salida desde la web, panel de administración con exportación a XML, y aplicación de escritorio en Java con las horas y las incidencias de la semana.</p>
@@ -70,17 +73,22 @@
             <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Java</li><li>MySQL</li>
             <li class="conjunto"><i class="ico s-equipo"></i><span data-en="Joint work">Trabajo conjunto</span></li>
           </ul>
-          <button type="button" class="boton" id="abrir-demo" aria-haspopup="dialog" data-en="View demo →">Ver demo →</button>
+          <button type="button" class="boton" id="abrir-demo" aria-haspopup="dialog" data-en="Try the demo →">Probar demo →</button>
         </div>
         <figure class="terminal">
           <figcaption><i></i><i></i><i></i><span>~/proyectos/terminal-de-fichajes</span><span data-en="Web + desktop">Web + escritorio</span></figcaption>
           <!-- Demo visual de 14 s. Para volver a la imagen fija: <img src="img/fichajes.webp" ...> -->
-          <video id="fichajes-video" width="1200" height="1002" poster="img/fichajes.webp" muted loop playsinline preload="none" aria-label="Vídeo sin sonido: se ficha la entrada y la salida, se consultan los registros y se revisa el resumen semanal" data-en-label="Silent video: clocking in and out, checking the records and reviewing the weekly summary">
+          <video class="solo-oscuro" width="1200" height="1002" poster="img/fichajes.webp" muted loop playsinline preload="none" aria-label="Vídeo sin sonido: se ficha la entrada y la salida, se consultan los registros y se revisa el resumen semanal" data-en-label="Silent video: clocking in and out, checking the records and reviewing the weekly summary">
             <source src="video/fichajes.mp4" type="video/mp4">
             <source src="video/fichajes.webm" type="video/webm">
           </video>
+          <video class="solo-claro" width="1200" height="1002" poster="img/fichajes-claro.webp" muted loop playsinline preload="none" aria-label="Vídeo sin sonido: se ficha la entrada y la salida, se consultan los registros y se revisa el resumen semanal" data-en-label="Silent video: clocking in and out, checking the records and reviewing the weekly summary">
+            <source src="video/fichajes-claro.mp4" type="video/mp4">
+            <source src="video/fichajes-claro.webm" type="video/webm">
+          </video>
         </figure>
       </article>
+      </div>
     </section>
 
     <section id="herramientas" class="bloque">
@@ -120,7 +128,7 @@
       </div>
     </section>
 
-    <section id="experiencia" class="bloque papel">
+    <section id="experiencia" class="bloque">
       <p class="rotulo"><span>[ sec.03 ]</span><span data-en="6 companies">6 empresas</span></p>
       <h2><i class="ico s-experiencia"></i><span data-en="Experience">Experiencia</span></h2>
       <ol class="historial trayectoria">
@@ -175,7 +183,7 @@
       </ol>
     </section>
 
-    <section id="formacion" class="bloque papel">
+    <section id="formacion" class="bloque">
       <p class="rotulo"><span>[ sec.04 ]</span><span data-en="6 courses">6 cursos</span></p>
       <h2><i class="ico s-formacion"></i><span data-en="Education">Formación</span></h2>
       <ol class="historial">
@@ -227,7 +235,7 @@
       </ol>
     </section>
 
-    <section id="sobre-mi" class="bloque sobre papel">
+    <section id="sobre-mi" class="bloque sobre">
       <img src="img/profile.jpg" width="1004" height="1600" loading="lazy" alt="Foto de Raúl López" data-en-alt="Photo of Raúl López">
       <div>
         <h2 data-en="About me">Sobre mí</h2>
@@ -237,12 +245,12 @@
       </div>
     </section>
 
-    <section id="contacto" class="bloque contacto">
+    <section id="contacto" class="bloque contacto contraste">
       <h2 data-en="Contact">Contacto</h2>
       <address>
         <a href="mailto:raul.lopez.rojo97@gmail.com">raul.lopez.rojo97@gmail.com</a>
         <a href="tel:+34699331291">+34 699 331 291</a>
-        <a href="https://www.linkedin.com/in/raulopezrojo/" target="_blank" rel="noopener">linkedin.com/in/raulopezrojo</a>
+        <a href="https://www.linkedin.com/in/raulopezrojo/" target="_blank" rel="noopener noreferrer">linkedin.com/in/raulopezrojo</a>
         <span data-en="Madrid. Native Spanish, English B1.">Madrid. Español nativo, inglés B1.</span>
       </address>
       <a class="boton" id="descargar-cv" href="docs/cv.pdf" download="CV-Raul-Lopez.pdf" data-en="Download CV">Descargar CV</a>
@@ -303,7 +311,7 @@
           <li><a href="#contacto" data-en="View section">Ver sección</a></li>
           <li><a href="mailto:raul.lopez.rojo97@gmail.com" data-en="Email">Correo</a></li>
           <li><a href="tel:+34699331291" data-en="Phone">Teléfono</a></li>
-          <li><a href="https://www.linkedin.com/in/raulopezrojo/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/raulopezrojo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a href="#contacto" data-abre="descargar-cv" data-en="Download CV">Descargar CV</a></li>
           <li><a href="#sobre-mi" data-en="About me">Sobre mí</a></li>
         </ul>

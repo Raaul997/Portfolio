@@ -35,8 +35,9 @@ Eso no lo sé responder. Puedo hablarte de mi experiencia, mi formación, mis he
 Pregunta: ¿Quién eres?
 Claves: quien eres, quien es raul, raul lopez, sobre ti, sobre raul, hablame de ti, presentate, preséntate, a que te dedicas, a que se dedica, cuentame de ti, perfil
 Audio:
+Seccion: sobre-mi
 
-Soy Raúl López, desarrollador web, de IA y de automatizaciones, y vivo en Madrid. Desde pequeño me he fijado más en el diseño de las webs y los videojuegos que en su historia.
+Soy Raúl López, desarrollador web, de agentes y de automatizaciones, y vivo en Madrid. Desde pequeño me he fijado más en el diseño de las webs y los videojuegos que en su historia.
 
 ## experiencia
 Pregunta: ¿Dónde has trabajado?
@@ -172,6 +173,7 @@ Mi idioma nativo es el español y tengo un nivel B1 de inglés.
 ## aficiones
 Claves: aficiones, hobbies, hobby, tiempo libre, videojuegos, juegos, anime, juegas, te gusta
 Audio:
+Seccion: sobre-mi
 
 Juego a League of Legends, Valorant y Marvel Rivals. Ahí compruebo que la habilidad gana jugadas, pero el equipo gana partidas.
 
@@ -184,7 +186,7 @@ Seccion: contacto
 Puedes escribirme por correo o por LinkedIn. Tienes los enlaces, el teléfono y el currículum para descargar en esta misma página.
 
 ## abrir-demo
-Claves: demo, ver demo, abre la demo, abrir demo, enseñame la demo, demo de fichajes
+Claves: demo, ver demo, probar demo, probar la demo, abre la demo, abrir demo, enseñame la demo, demo de fichajes
 Audio:
 Seccion: proyectos
 Abre: abrir-demo

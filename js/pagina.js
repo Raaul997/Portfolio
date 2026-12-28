@@ -4,6 +4,12 @@
   const leer = (clave) => { try { return localStorage.getItem(clave); } catch { return null; } };
   const guardar = (clave, valor) => { try { localStorage.setItem(clave, valor); } catch { /* sin almacenamiento */ } };
 
+  // Nadie puede mostrar esta web dentro de la suya para engañar con los clics.
+  if (window.self !== window.top) {
+    raiz.hidden = true;
+    return;
+  }
+
   // Se aplica antes de pintar la página para evitar un destello.
   if (leer('tema') === 'light') raiz.dataset.theme = 'light';
 
@@ -26,13 +32,24 @@
       }
     });
     // Demo visual: solo se reproduce mientras se ve, y nunca con movimiento reducido.
-    const video = document.getElementById('fichajes-video');
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      new IntersectionObserver(([e]) => {
-        if (e.isIntersecting) video.play().catch(() => { /* queda la imagen fija */ });
-        else video.pause();
-      }, { threshold: 0.35 }).observe(video);
+      const vigia = new IntersectionObserver((entradas) => {
+        entradas.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) target.play().catch(() => { /* queda la imagen fija */ });
+          else target.pause();
+        });
+      }, { threshold: 0.35 });
+      document.querySelectorAll('.terminal video').forEach((v) => vigia.observe(v));
     }
+
+    // Proyectos apilados: cada uno se queda fijo y el siguiente lo tapa.
+    // Si uno es más alto que la pantalla, se fija al llegar a su final para poder leerlo entero.
+    const proyectos = [...document.querySelectorAll('.pila > .proyecto')];
+    proyectos.forEach((p, i) => p.style.setProperty('--orden', i));
+    const medidor = new ResizeObserver((entradas) => {
+      entradas.forEach((e) => e.target.style.setProperty('--alto', `${e.target.offsetHeight}px`));
+    });
+    proyectos.forEach((p) => medidor.observe(p));
 
     // Menú vertical de móvil
     const menu = document.getElementById('menu');
@@ -48,8 +65,8 @@
     // "Desarrollador web…": escribe y borra cada especialidad.
     const escrito = document.getElementById('escrito');
     const FRASES = {
-      es: ['Desarrollador ', 'web...', 'de IA...', 'de automatizaciones...'],
-      en: ['Developer ', 'for the web...', 'of AI...', 'of automations...'],
+      es: ['Desarrollador ', 'web...', 'de agentes...', 'de automatizaciones...'],
+      en: ['Developer ', 'for the web...', 'of agents...', 'of automations...'],
     };
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       raiz.classList.add('escribiendo');
