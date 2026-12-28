@@ -56,6 +56,50 @@ h2 { font-size: 2rem; letter-spacing: -.02em; margin-bottom: 1.75rem; }
 .fecha { color: var(--suave); font-variant-numeric: tabular-nums; }
 .actual .fecha { color: var(--acento); font-weight: 600; }
 
+/* Proyectos */
+.proyecto { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; background: var(--pieza); border-radius: var(--radio); overflow: hidden; }
+.proyecto img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.proyecto > div { padding: 1.75rem; display: grid; justify-items: start; align-content: center; }
+.proyecto h3 { font-size: 1.5rem; margin: .3rem 0 .6rem; }
+.proyecto p { color: var(--suave); margin-bottom: 1.4rem; }
+.proyecto .boton::after { content: ""; position: absolute; inset: 0; } /* toda la tarjeta abre la demo */
+.proyecto:hover .boton { text-decoration: underline; text-underline-offset: .25em; }
+.etiquetas .conjunto { background: none; color: var(--texto); box-shadow: inset 0 0 0 1px var(--acento); }
+
+.demo { width: min(44rem, 100vw - 2rem); height: min(37rem, 100dvh - 2rem); margin: auto; border: 1px solid var(--linea); border-radius: 1.25rem; background: var(--pieza); color: var(--texto); overflow: hidden; }
+.demo[open] { display: flex; flex-direction: column; }
+.demo::backdrop { background: #000a; }
+.demo > header { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.1rem .9rem 1.5rem; }
+.demo h2 { font-size: 1.35rem; margin: 0; }
+.demo header p { color: var(--suave); font-size: .95rem; }
+#demo-cerrar { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; }
+#demo-cerrar:hover { background: var(--pieza-alta); }
+#demo-cerrar svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.demo nav { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--linea); }
+.demo nav button { border: 0; background: none; padding: .7rem .3rem; color: var(--suave); box-shadow: inset 0 -2px transparent; }
+.demo nav [aria-current] { color: var(--texto); font-weight: 600; box-shadow: inset 0 -2px var(--acento); }
+.demo nav button:focus-visible { outline-offset: -3px; }
+.demo-cuerpo { flex: 1; overflow-y: auto; padding: 1.5rem; }
+.demo-cuerpo p { color: var(--suave); }
+.demo-campos { display: grid; grid-template-columns: 2fr 1fr; gap: .9rem; margin: 1.4rem 0; }
+.demo-campos label { display: grid; gap: .35rem; font-size: .95rem; }
+.demo-campos select, .demo-campos input { font: inherit; font-size: 1.05rem; color: inherit; width: 100%; min-width: 0; height: 3rem; padding: 0 .8rem; background: var(--pieza-alta); border: 1px solid var(--linea); border-radius: .7rem; }
+.demo-fichar { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.demo-fichar .boton { padding: 1.3rem; font-size: 1.2rem; border-radius: .9rem; }
+button.boton { border: 0; }
+.boton:disabled { background: var(--pieza-alta); color: var(--suave); cursor: not-allowed; }
+.demo-cuerpo .demo-aviso { min-height: 3.2rem; padding: .8rem 0; color: var(--texto); }
+.demo-texto { border: 0; background: none; text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: .3em; padding: .5rem 0; }
+.demo-texto:disabled { opacity: .45; cursor: not-allowed; }
+.demo table { width: 100%; border-collapse: collapse; margin-top: .8rem; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.demo th, .demo td { text-align: left; padding: .65rem .6rem .65rem 0; border-bottom: 1px solid var(--linea); }
+.demo th { color: var(--suave); font-weight: 500; font-size: .95rem; }
+.atipico { font-weight: 650; box-shadow: 0 2px #f0b429; }
+.semaforo { display: inline-flex; align-items: center; gap: .5rem; }
+.semaforo::before { content: ""; flex: none; width: .75rem; height: .75rem; border-radius: 50%; background: var(--luz); }
+.bien { --luz: #2fbf71; } .aviso { --luz: #f0b429; } .mal { --luz: #e5484d; }
+.demo > footer { display: flex; justify-content: space-between; padding: .8rem 1.5rem; border-top: 1px solid var(--linea); }
+
 /* Mosaico */
 .mosaico { display: grid; grid-template-columns: repeat(6, 1fr); gap: .9rem; }
 .pieza { background: var(--pieza); border-radius: var(--radio); padding: 1.5rem; }
@@ -133,6 +177,12 @@ h2 { font-size: 2rem; letter-spacing: -.02em; margin-bottom: 1.75rem; }
   .historial li { grid-template-columns: 1fr; gap: .3rem; }
   .bloque { padding-bottom: 3.5rem; }
   .media, .tercio { grid-column: span 6; }
+  .proyecto { grid-template-columns: 1fr; }
+  .proyecto > div { padding: 1.4rem; }
+  .demo-cuerpo { padding: 1.1rem; }
+  .demo-campos { grid-template-columns: 1fr; margin: 1rem 0; }
+  .demo nav button { font-size: .95rem; }
+  .demo table { font-size: .92rem; }
   .iconos.grandes { grid-template-columns: 1fr 1fr; }
   .nas { grid-template-columns: 1fr; }
   .cabecera nav { gap: 1.1rem; padding-right: 1.5rem; mask-image: linear-gradient(to left, #0000, #000 2rem); -webkit-mask-image: linear-gradient(to left, #0000, #000 2rem); }
@@ -146,7 +196,7 @@ h2 { font-size: 2rem; letter-spacing: -.02em; margin-bottom: 1.75rem; }
 @page { size: A4; margin: 13mm 15mm; }
 @media print {
   :root, [data-theme] { --fondo: #fff; --pieza: #fff; --pieza-alta: #fff; --linea: #c9d4cf; --texto: #17211e; --suave: #46534e; --acento: #18685c; --sobre-acento: #fff; color-scheme: light; }
-  .cabecera, .chat, .saltar, .acciones { display: none; }
+  .cabecera, .chat, .saltar, .acciones, .demo, .proyecto img, .proyecto .boton { display: none; }
   body { font-size: 9.2pt; line-height: 1.4; padding: 0; }
   main { width: 100%; display: flex; flex-direction: column; }
   .bloque { order: 2; } .contacto { order: 1; } .contacto h2 { display: none; }
@@ -158,6 +208,7 @@ h2 { font-size: 2rem; letter-spacing: -.02em; margin-bottom: 1.75rem; }
   .historial li { grid-template-columns: 4.6cm 1fr; gap: .5cm; padding: .16cm 0; break-inside: avoid; }
   .historial h3, .pieza h3 { font-size: 10.5pt; }
   .historial div p { margin-top: .04cm; }
+  .proyecto { display: block; break-inside: avoid; overflow: visible; } .proyecto > div { padding: 0; } .proyecto h3 { font-size: 10.5pt; margin: 0; } .proyecto p { margin: 0; }
   .mosaico { gap: .2cm .5cm; }
   .pieza { padding: .12cm 0; break-inside: avoid; }
   .pieza h3 { margin-bottom: .1cm; } .pieza p { font-size: 9.2pt; }
