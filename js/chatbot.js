@@ -114,7 +114,7 @@
     $('chat-audio').setAttribute('aria-pressed', String(conVoz));
     $('chat-micro').setAttribute('aria-pressed', String(conversando));
     $('agente-hablar').setAttribute('aria-pressed', String(conversando));
-    $('chat-micro').setAttribute('aria-label', conversando ? 'Terminar la conversación por voz' : 'Hablar con el asistente');
+    $('chat-micro').setAttribute('aria-label', conversando ? 'Terminar la conversación por voz' : 'Hablar con Red');
   };
   // El aviso se ve en la ventana y también en la portada.
   const informar = (texto) => {
@@ -400,7 +400,7 @@
   const conversar = () => {
     if (conversando) { terminarConversacion(); callar(); return; }
     if (!Reconocimiento) {
-      informar('Este navegador no permite hablar con el asistente. Prueba con Chrome, Edge o Safari, o escríbeme.');
+      informar('Este navegador no permite hablar con Red. Prueba con Chrome, Edge o Safari, o escríbeme.');
       return;
     }
     callar();

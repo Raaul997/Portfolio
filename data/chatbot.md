@@ -8,7 +8,7 @@ Cada respuesta tiene este formato:
 - `Pregunta:` texto del botón de sugerencia (opcional).
 - `Claves:` palabras o frases que activan la respuesta, separadas por comas. Da igual poner tildes o mayúsculas.
 - `Audio:` archivo grabado dentro de la carpeta `audio` (opcional). Si falta, lee el texto la voz del navegador.
-- `Seccion:` parte de la página a la que lleva al visitante: `proyectos`, `herramientas`, `experiencia`, `formacion` o `contacto` (opcional).
+- `Seccion:` parte de la página a la que lleva al visitante: `proyectos`, `herramientas`, `experiencia`, `formacion`, `sobre-mi` o `contacto` (opcional).
 - `Abre:` `abrir-demo` abre la demo de fichajes y `descargar-cv` descarga el currículum (opcional).
 - Después, el texto de la respuesta.
 
@@ -23,7 +23,7 @@ Si cambias un texto que tiene audio, hay que volver a grabarlo.
 Claves: hola, buenas, buenos dias, buenas tardes, buenas noches, hey, saludos
 Audio:
 
-¡Hola! Soy el asistente virtual de Raúl y hablo en su nombre. Pregúntame por mi experiencia, mi formación o las herramientas que utilizo.
+¡Hola! Soy Red, el asistente virtual de Raúl, y hablo en su nombre. Pregúntame por mi experiencia, mi formación o las herramientas que utilizo.
 
 ## no-entiendo
 Claves:
@@ -32,12 +32,25 @@ Audio:
 Eso no lo sé responder. Puedo hablarte de mi experiencia, mi formación, mis herramientas o cómo contactar conmigo.
 
 ## sobre-mi
-Pregunta: ¿Quién eres?
-Claves: quien eres, quien es raul, raul lopez, sobre ti, sobre raul, hablame de ti, presentate, preséntate, a que te dedicas, a que se dedica, cuentame de ti, perfil
+Pregunta: ¿Quién es Raúl?
+Claves: quien es raul, raul lopez, sobre ti, sobre raul, hablame de ti, presentate, preséntate, a que te dedicas, a que se dedica, cuentame de ti, perfil
 Audio:
 Seccion: sobre-mi
 
-Soy Raúl López, desarrollador web, de agentes y de automatizaciones, y vivo en Madrid. Desde bien pequeño me he fijado más en los diseños de las webs, aplicaciones y videojuegos que en la propia historia de los mismos.
+Raúl López es desarrollador web, de agentes y de automatizaciones, y vive en Madrid. Desde bien pequeño se ha fijado más en los diseños de las webs, aplicaciones y videojuegos que en la propia historia de los mismos.
+
+## nombre
+Pregunta: ¿Quién eres?
+Claves: quien eres, quien eres tu, como te llamas, cual es tu nombre, tu nombre, tienes nombre, dime tu nombre, nombre del asistente, eres red
+Audio:
+
+Me llamo Red, que significa rojo en inglés. Soy el asistente virtual de Raúl y su alter ego.
+
+## motivo-nombre
+Claves: por que red, llamas red, llamas asi, ese nombre, motivo, motivo del nombre, por que ese nombre, por que tu nombre es red, origen del nombre, que significa red, significado, alter ego, rojo, color rojo, apellido, apellido rojo
+Audio:
+
+Soy el alter ego de Raúl. Su apellido es Rojo, y Red es rojo en inglés. Es su forma de dirigirse a mí: una parte de él que lleva ese color y ese apellido.
 
 ## experiencia
 Pregunta: ¿Dónde has trabajado?
@@ -211,7 +224,7 @@ Estoy en Madrid.
 Claves: eres un robot, eres una ia, eres real, eres humano, como funcionas, chatbot, bot, asistente
 Audio:
 
-Soy un asistente virtual, no una persona. Respondo solo con textos que Raúl ha preparado, así que no invento nada.
+Soy Red, un asistente virtual, no una persona. Respondo solo con textos que Raúl ha preparado, así que no invento nada.
 
 ## gracias
 Claves: gracias, muchas gracias, genial, perfecto, vale

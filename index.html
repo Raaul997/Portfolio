@@ -374,10 +374,10 @@
   </dialog>
 
   <!-- Chatbot: responde con los textos de data/chatbot.md, sin servicios externos -->
-  <aside class="chat" lang="es" aria-label="Asistente de Raúl">
-    <section class="ventana" id="ventana" role="dialog" aria-label="Chat con el asistente de Raúl" hidden>
+  <aside class="chat" lang="es" aria-label="Red, asistente de Raúl">
+    <section class="ventana" id="ventana" role="dialog" aria-label="Chat con Red, el asistente de Raúl" hidden>
       <header>
-        <p>Asistente de Raúl</p>
+        <p><b class="red" lang="en">Red</b> Asistente de Raúl</p>
         <button type="button" id="chat-audio" aria-pressed="false" aria-label="Leer las respuestas en voz alta" title="Voz">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondas" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mudo" d="m16 9.5 5 5m0-5-5 5"/></svg>
         </button>
@@ -388,7 +388,7 @@
       <div class="sugerencias" id="sugerencias"></div>
       <p class="estado" id="chat-estado" role="status"></p>
       <form id="chat-form">
-        <button type="button" id="chat-micro" aria-pressed="false" aria-label="Hablar con el asistente" title="Hablar">
+        <button type="button" id="chat-micro" aria-pressed="false" aria-label="Hablar con Red" title="Hablar">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
         </button>
         <input id="chat-texto" type="text" maxlength="200" autocomplete="off" placeholder="Escribe tu pregunta" aria-label="Escribe tu pregunta">
