@@ -50,6 +50,14 @@
       entradas.forEach((e) => e.target.style.setProperty('--alto', `${e.target.offsetHeight}px`));
     });
     proyectos.forEach((p) => medidor.observe(p));
+    const seccion = document.getElementById('proyectos');
+    const cabeza = seccion.querySelector('.cabeza');
+    seccion.querySelector('.pila').style.setProperty('--cuantos', proyectos.length);
+    new ResizeObserver(() => seccion.style.setProperty('--cabeza', `${cabeza.offsetHeight}px`)).observe(cabeza);
+    // Solo lleva fondo cuando está fija, para no tapar el número grande de detrás.
+    const fijar = () => cabeza.classList.toggle('fija', cabeza.getBoundingClientRect().top <= 65);
+    document.addEventListener('scroll', fijar, { passive: true });
+    fijar();
 
     // Menú vertical de móvil
     const menu = document.getElementById('menu');
