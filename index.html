@@ -10,6 +10,7 @@
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/pagina.js"></script>
+  <script src="js/demo-fichajes.js"></script>
   <script src="js/chatbot.js" defer></script>
 </head>
 <body>
@@ -18,6 +19,7 @@
   <header class="cabecera">
     <nav aria-label="Secciones">
       <a href="#experiencia" data-en="Experience">Experiencia</a>
+      <a href="#proyectos" data-en="Projects">Proyectos</a>
       <a href="#herramientas" data-en="Tools">Herramientas</a>
       <a href="#formacion" data-en="Education">Formación</a>
       <a href="#contacto" data-en="Contact">Contacto</a>
@@ -95,7 +97,22 @@
       </ol>
     </section>
 
-    <!-- Aquí irá la sección de proyectos. Solo se añade un proyecto con el visto bueno de Raúl. -->
+    <!-- Solo se añade un proyecto con el visto bueno de Raúl. -->
+    <section id="proyectos" class="bloque">
+      <h2 data-en="Projects">Proyectos</h2>
+      <article class="proyecto">
+        <img src="img/fichajes.webp" width="1200" height="1001" loading="lazy" alt="Pantalla de la demo con el resumen semanal de fichajes" data-en-alt="Demo screen with the weekly time summary">
+        <div>
+          <ul class="etiquetas">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Java</li><li>MySQL</li>
+            <li class="conjunto" data-en="👥 Joint work">👥 Trabajo conjunto</li>
+          </ul>
+          <h3 data-en="Time clock terminal">Terminal de fichajes</h3>
+          <p data-en="Clock-in and clock-out from the web, an administration panel with XML export, and a Java desktop application with weekly hours and incidents.">Entrada y salida desde la web, panel de administración con exportación a XML, y aplicación de escritorio en Java con las horas y las incidencias de la semana.</p>
+          <button type="button" class="boton" id="abrir-demo" aria-haspopup="dialog" data-en="View demo">Ver demo</button>
+        </div>
+      </article>
+    </section>
 
     <section id="herramientas" class="bloque">
       <h2 data-en="Tools and knowledge">Herramientas y conocimientos</h2>
@@ -166,7 +183,7 @@
           <p class="fecha">2026</p>
           <div>
             <h3 data-en="Web Application Development">Desarrollo de Aplicaciones Web</h3>
-            <p class="puesto" data-en="iFP, second year of higher vocational training">iFP, segundo curso de grado superior</p>
+            <p class="puesto" data-en="iFP, higher vocational qualification completed">iFP, grado superior terminado</p>
           </div>
         </li>
         <li>
@@ -220,6 +237,56 @@
       </address>
     </section>
   </main>
+
+  <!-- Demo del terminal de fichajes: datos inventados, sin base de datos -->
+  <dialog class="demo" id="demo-fichajes" aria-labelledby="demo-titulo">
+    <header>
+      <div>
+        <h2 id="demo-titulo" data-en="Time clock terminal">Terminal de fichajes</h2>
+        <p data-en="Simulation with made-up data">Simulación con datos inventados</p>
+      </div>
+      <button type="button" id="demo-cerrar" aria-label="Cerrar la demo" data-en-label="Close the demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <nav aria-label="Pasos de la demo" data-en-label="Demo steps">
+      <button type="button" data-paso="0" data-en="1. Clock in">1. Fichar</button>
+      <button type="button" data-paso="1" data-en="2. Records">2. Registros</button>
+      <button type="button" data-paso="2" data-en="3. Summary">3. Resumen</button>
+    </nav>
+    <div class="demo-cuerpo">
+      <section data-panel="0">
+        <p data-en="It is Friday. Choose an employee and a time, then clock in. Clocking out is only possible after clocking in.">Es viernes. Elige un empleado y una hora, y ficha. No se puede registrar la salida sin haber registrado antes la entrada.</p>
+        <div class="demo-campos">
+          <label><span data-en="Employee">Empleado</span><select id="demo-empleado"></select></label>
+          <label><span data-en="Time">Hora</span><input type="time" id="demo-hora"></label>
+        </div>
+        <div class="demo-fichar">
+          <button type="button" class="boton" id="demo-entrada" data-en="Clock in">Entrada</button>
+          <button type="button" class="boton" id="demo-salida" data-en="Clock out">Salida</button>
+        </div>
+        <p class="demo-aviso" id="demo-aviso" role="status"></p>
+        <button type="button" class="demo-texto" id="demo-reiniciar" data-en="Restart the demo">Reiniciar la demo</button>
+      </section>
+      <section data-panel="1" hidden>
+        <p data-en="The administrator sees every record and can download them.">El administrador ve todos los fichajes y puede descargarlos.</p>
+        <button type="button" class="demo-texto" id="demo-xml" data-en="Download XML">Descargar XML</button>
+        <table>
+          <thead><tr><th data-en="Employee">Empleado</th><th data-en="Type">Tipo</th><th data-en="Day">Día</th><th data-en="Time">Hora</th></tr></thead>
+          <tbody id="demo-registros"></tbody>
+        </table>
+      </section>
+      <section data-panel="2" hidden>
+        <p data-en="Human resources reviews the week. Clocking in after 08:10 or out before 17:00 counts as an incident.">Recursos humanos revisa la semana. Entrar después de las 08:10 o salir antes de las 17:00 cuenta como incidencia.</p>
+        <table>
+          <thead><tr><th data-en="Employee">Empleado</th><th data-en="Hours">Horas</th><th data-en="Status">Estado</th></tr></thead>
+          <tbody id="demo-resumen"></tbody>
+        </table>
+      </section>
+    </div>
+    <footer>
+      <button type="button" class="demo-texto" id="demo-anterior" data-en="Back">Anterior</button>
+      <button type="button" class="boton" id="demo-siguiente">Siguiente</button>
+    </footer>
+  </dialog>
 
   <!-- Chatbot: responde con los textos de data/chatbot.md, sin servicios externos -->
   <aside class="chat" lang="es" aria-label="Asistente de Raúl">

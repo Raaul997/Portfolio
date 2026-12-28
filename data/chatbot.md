@@ -72,13 +72,13 @@ Pregunta: ¿Qué has estudiado?
 Claves: formacion, estudios, estudiado, estudiaste, estudias, titulo, titulos, titulacion, curso, cursos, grado, academica, carrera universitaria
 Audio:
 
-Mi formación más reciente es el segundo curso de Desarrollo de Aplicaciones Web en iFP. Antes cursé primero de Desarrollo de Aplicaciones Multiplataforma. También tengo formación en diseño web, preimpresión digital, y microsistemas y redes.
+En 2026 terminé el grado superior de Desarrollo de Aplicaciones Web en iFP. Antes cursé primero de Desarrollo de Aplicaciones Multiplataforma. También tengo formación en diseño web, preimpresión digital, y microsistemas y redes.
 
 ## desarrollo-aplicaciones
 Claves: daw, dam, ifp, el lago, aplicaciones web, multiplataforma, grado superior
 Audio:
 
-Cursé primero de Desarrollo de Aplicaciones Multiplataforma en el I.E.S. El Lago, hasta 2025, y segundo de Desarrollo de Aplicaciones Web en iFP, hasta 2026.
+En 2025 cursé primero de Desarrollo de Aplicaciones Multiplataforma en el I.E.S. El Lago, y en 2026 terminé Desarrollo de Aplicaciones Web en iFP.
 
 ## otros-cursos
 Claves: deusto, ponce de leon, ceronicex, tomillo, preimpresion, redes, microsistemas, diseño web
@@ -136,7 +136,13 @@ Pregunta: ¿Qué proyectos has hecho?
 Claves: proyecto, proyectos, portfolio, porfolio, trabajos realizados, demo
 Audio:
 
-Todavía no hay proyectos publicados en esta web. Los iré añadiendo poco a poco.
+Puedes ver el terminal de fichajes, un trabajo conjunto con una demo que puedes probar en esta página. Iré añadiendo más proyectos poco a poco.
+
+## terminal-fichajes
+Claves: fichaje, fichajes, fichar, terminal, terminal de fichajes, proyecto terminal de fichajes, demo de fichajes, con quien lo hiciste
+Audio:
+
+El terminal de fichajes es un trabajo conjunto. Registra entradas y salidas desde la web, y tiene un panel de administración y una aplicación de escritorio en Java con el resumen semanal. En la sección de proyectos puedes probar una demo con datos inventados.
 
 ## idiomas
 Claves: idioma, idiomas, ingles, español, hablas ingles
