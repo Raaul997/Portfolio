@@ -48,7 +48,18 @@
     const pila = seccion.querySelector('.pila');
     const proyectos = [...pila.querySelectorAll('.proyecto')];
     seccion.style.setProperty('--cuantos', proyectos.length);
-    proyectos.forEach((p, i) => p.style.setProperty('--orden', i));
+    const POR_FILA = 5;
+    const dobleces = proyectos.map((p, i) => {
+      p.dataset.fila = i % POR_FILA;
+      p.style.setProperty('--fila', i % POR_FILA);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'doblez';
+      b.hidden = true;
+      b.append(document.createElement('b'));
+      p.querySelector('.lengueta').append(b);
+      return b;
+    });
     const medir = () => {
       seccion.style.setProperty('--cabeza', `${cabeza.offsetHeight}px`);
       pila.classList.add('midiendo');
@@ -56,12 +67,69 @@
       pila.classList.remove('midiendo');
       seccion.style.setProperty('--alta', `${alta}px`);
       // Si la carpeta no cabe entera en la pantalla, se muestran una debajo de otra.
-      const pestana = proyectos[0].querySelector('.pestana').offsetHeight;
+      const pestana = proyectos[0].querySelector('.lengueta').offsetHeight;
       seccion.classList.toggle('sin-apilar', 74 + cabeza.offsetHeight + pestana + alta > window.innerHeight);
     };
     const medidor = new ResizeObserver(medir);
     [cabeza, ...pila.querySelectorAll('.proyecto-info')].forEach((el) => medidor.observe(el));
     window.addEventListener('resize', medir);
+
+    // Traer una carpeta al frente. Al llegar la siguiente con el scroll, vuelven a su orden.
+    let altura = 0; // última posición dada; la más alta queda delante
+    let ajustando = 0;
+    const arriba = (p) => p.getBoundingClientRect().top;
+    const orden = (i) => (Number(proyectos[i].style.zIndex) || 0) * 1000 + i;
+    const apiladas = () => (seccion.classList.contains('sin-apilar') ? []
+      : proyectos.map((_, i) => i).filter((i) => arriba(proyectos[i]) <= arriba(proyectos[0]) + 1));
+    const llegando = (puestas) => proyectos.find((p, i) => !puestas.includes(i)
+      && arriba(p) - p.querySelector('.lengueta').offsetHeight < window.innerHeight);
+
+    const repasar = () => {
+      const puestas = apiladas();
+      if (altura && performance.now() > ajustando && llegando(puestas)) {
+        altura = 0;
+        proyectos.forEach((p) => { p.style.zIndex = ''; });
+      }
+      proyectos.forEach((p, i) => {
+        const fila = puestas.filter((j) => j % POR_FILA === i % POR_FILA);
+        const delante = fila.length > 1 && fila.every((j) => orden(j) <= orden(i));
+        dobleces[i].hidden = !delante;
+        if (!delante) return;
+        // La de detrás es la anterior del mismo hueco; tras la primera se vuelve a la última.
+        const detras = fila[(fila.indexOf(i) - 1 + fila.length) % fila.length];
+        const [numero, nombre] = proyectos[detras].querySelector('.pestana').children;
+        dobleces[i].dataset.detras = detras;
+        dobleces[i].firstChild.textContent = numero.textContent;
+        const accion = document.documentElement.lang === 'en' ? 'Bring to front' : 'Traer al frente';
+        dobleces[i].setAttribute('aria-label', `${accion}: ${nombre.textContent}`);
+      });
+    };
+    const traer = (i) => {
+      const puestas = apiladas();
+      if (!puestas.includes(i)) return;
+      const otra = llegando(puestas);
+      if (puestas.some((j) => orden(j) > orden(i))) {
+        altura += 1;
+        proyectos[i].style.zIndex = altura;
+      }
+      if (otra) { // la que estaba subiendo se aparta
+        ajustando = performance.now() + 800;
+        window.scrollBy({ top: arriba(otra) - otra.querySelector('.lengueta').offsetHeight - window.innerHeight - 2 });
+      }
+      repasar();
+    };
+    proyectos.forEach((p, i) => {
+      p.querySelector('.pestana').addEventListener('click', () => traer(i));
+      dobleces[i].addEventListener('click', () => {
+        const detras = Number(dobleces[i].dataset.detras);
+        traer(detras);
+        proyectos[detras].querySelector('.pestana').focus({ preventScroll: true });
+      });
+      // Con el teclado, lo que recibe el foco no puede quedar tapado.
+      p.addEventListener('focusin', (e) => { if (!e.target.closest('.lengueta') && e.target.matches(':focus-visible')) traer(i); });
+    });
+    document.addEventListener('scroll', repasar, { passive: true });
+    repasar();
 
     // Menú vertical de móvil
     const menu = document.getElementById('menu');

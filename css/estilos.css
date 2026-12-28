@@ -102,17 +102,27 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
 #proyectos > .cabeza { position: sticky; top: 4rem; padding-block: .9rem 1rem; margin-bottom: var(--hueco); } /* el margen hace que se suelte a la vez que las carpetas */
 .cabeza .rotulo { margin-bottom: .75rem; }
 :where(.cabeza) h2 { margin: 0; font-size: min(clamp(2.4rem, 6vw, 4.5rem), 9svh); }
-.pila { --tope: calc(4.6rem + var(--cabeza) + var(--paso)); --carta: clamp(17rem, 100svh - var(--tope) - 1rem, 36rem); margin-top: calc(-1 * var(--hueco)); padding-top: 1.75rem; }
+.pila { isolation: isolate; --tope: calc(4.6rem + var(--cabeza) + var(--paso)); --carta: clamp(17rem, 100svh - var(--tope) - 1rem, 36rem); margin-top: calc(-1 * var(--hueco)); padding-top: 1.75rem; }
 .pila::after { content: ""; display: block; height: 15svh; } /* el último proyecto aguanta un poco antes de irse */
 .proyecto { position: sticky; top: var(--tope); display: grid; grid-template-columns: 1fr auto; gap: 0 3rem; align-items: center; margin-top: var(--paso); padding: 1.5rem 2.25rem; background: var(--pieza); border: 1px solid var(--linea); border-radius: var(--radio); min-height: max(var(--carta), var(--alta)); }
 .pila.midiendo .proyecto { min-height: var(--carta); }
-.proyecto + .proyecto { margin-top: 45svh; } /* recorrido hasta que llega el siguiente */
+.proyecto + .proyecto { margin-top: max(15svh, 45svh - max(var(--cuantos, 1) - 3, 0) * 10svh); } /* recorrido hasta que llega el siguiente */
 .sin-apilar > .cabeza, .sin-apilar .proyecto { position: relative !important; top: 0 !important; } /* pantallas donde no caben */
-.pestana { --ancho: 15.2rem; position: absolute; bottom: 100%; left: calc(-1px + var(--orden, 0) * min(var(--ancho) + .35rem, (100% + 2px - var(--ancho)) / max(var(--cuantos, 1) - 1, 1))); display: flex; align-items: center; gap: .7rem; width: var(--ancho); height: var(--paso); padding: 0 1.1rem; background: var(--pieza); border: 1px solid var(--linea); border-bottom: 0; border-radius: var(--radio) var(--radio) 0 0; font: .82rem var(--mono); white-space: nowrap; margin-bottom: -1px; }
+/* Cinco pestañas por fila. La sexta va encima de la primera, la séptima encima de la segunda... */
+.lengueta { --sep: .35rem; --ancho: calc((100% + 2px - 4 * var(--sep)) / 5); position: absolute; bottom: 100%; left: calc(-1px + var(--fila, 0) * (var(--ancho) + var(--sep))); width: var(--ancho); height: var(--paso); margin-bottom: -1px; }
+.pestana { display: flex; align-items: center; gap: .7rem; width: 100%; height: 100%; padding: 0 1.1rem; background: var(--pieza); color: var(--suave); border: 1px solid var(--linea); border-bottom: 0; border-radius: var(--radio) var(--radio) 0 0; font: .82rem var(--mono); white-space: nowrap; text-align: left; }
 .pestana span { overflow: hidden; text-overflow: ellipsis; }
 .pestana b { color: var(--acento); }
+.pestana:hover { color: var(--texto); }
 .proyecto:hover, .proyecto:hover .pestana { border-color: var(--acento); }
-.proyecto:first-child { border-top-left-radius: 0; }
+.proyecto[data-fila="0"] { border-top-left-radius: 0; }
+.proyecto[data-fila="4"] { border-top-right-radius: 0; }
+/* Esquina doblada: solo sale si hay otra carpeta detrás de esta pestaña. Enseña su número y la trae al frente. */
+.doblez { position: absolute; top: 0; right: 0; width: .8rem; height: .8rem; padding: 0; overflow: hidden; border: 0; border-radius: 0 var(--radio) 0 5px; background: linear-gradient(to top right, var(--pieza-alta), color-mix(in srgb, var(--linea) 80%, var(--texto)) 47%, #0008 50%, var(--acento) 54%); color: var(--sobre-acento); box-shadow: -2px 2px 5px #0005; transition: width .25s ease-out, height .25s ease-out; }
+.doblez b { position: absolute; top: .3rem; right: .4rem; font: 700 .8rem/1 var(--mono); opacity: 0; transition: opacity .15s; }
+.lengueta:hover .doblez, .doblez:focus-visible { width: calc(var(--paso) - 1px); height: calc(var(--paso) - 1px); }
+.lengueta:hover .doblez b, .doblez:focus-visible b { opacity: 1; }
+@media (hover: none) { .doblez { width: calc(var(--paso) - 1px); height: calc(var(--paso) - 1px); } .doblez b { opacity: 1; } } /* en pantallas táctiles, siempre abierta */
 .proyecto-info { display: grid; justify-items: start; gap: min(1.25rem, 2svh); }
 .proyecto-numero { font: .88rem var(--mono); letter-spacing: .08em; }
 .proyecto h3 { font-size: min(clamp(2rem, 4vw, 3.1rem), 6svh); font-weight: 600; letter-spacing: -.04em; }
@@ -302,6 +312,9 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
   .etiquetas { gap: .3rem; }
   .etiquetas li { padding: .1rem .55rem; font-size: .82rem; }
   :where(.cabeza) h2 { font-size: 2rem; }
+  .lengueta { --sep: .2rem; }
+  .pestana { padding: 0 .7rem; }
+  .pestana span { display: none; } /* no cabe: el nombre ya está en la carpeta */
   .terminal { order: -1; justify-self: center; width: min(100%, clamp(6.5rem, 100svh - 33.5rem, 26svh) * 1.197); }
   .terminal figcaption { display: none; }
   .terminal img { filter: none; } /* sin ratón no hay hover */
@@ -372,7 +385,7 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
   .trayectoria::before, .trayectoria li::before { display: none; }
   .fecha { font-size: 8.5pt; text-align: left !important; } .historial div p { margin-top: .04cm; max-width: none; }
   #proyectos { overflow: visible; }
-  .pestana { display: none; }
+  .lengueta { display: none; }
   #proyectos > .cabeza { position: static; margin: 0; padding: 0; } .pila { margin: 0; padding: 0; } .pila::after { display: none; } .proyecto { display: block; position: static; min-height: 0; margin: 0 !important; padding: 0; background: none; border: 0; box-shadow: none; break-inside: avoid; } .proyecto-info { gap: .12cm; }
   .etiquetas li { font-size: 8pt; border: 1px solid var(--linea); }
   .carrusel { margin: 0; gap: .1cm; overflow: visible; } .cinta { width: auto; flex-wrap: wrap; } .cinta li { display: flex; align-items: center; width: auto; height: auto; border: 0; margin: 0 .45cm .05cm 0; font-size: 8.5pt; gap: .15cm; } .ico, .cinta .ico { width: .42cm; height: .42cm; }
