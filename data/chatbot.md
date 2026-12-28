@@ -175,7 +175,7 @@ Claves: aficiones, hobbies, hobby, tiempo libre, videojuegos, juegos, anime, dep
 Audio:
 Seccion: sobre-mi
 
-En mis hobbies de anime, videojuegos y deportes, he aprendido que la habilidad gana jugadas y el equipo gana partidas. Lo compruebo en cada partida de League of Legends, Valorant y Marvel Rivals.
+En mis hobbies como anime, videojuegos y deportes, he aprendido que la habilidad gana jugadas y el equipo gana partidas.
 
 ## contacto
 Pregunta: ¿Cómo te contacto?
