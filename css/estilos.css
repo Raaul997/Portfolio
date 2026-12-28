@@ -45,9 +45,9 @@ h1 { font-size: clamp(3rem, 7.5vw, 6rem); font-weight: 750; letter-spacing: -.04
 .oficio { font-size: 1.25rem; max-width: 30rem; margin: 1.25rem 0 2rem; color: var(--suave); }
 .acciones { display: flex; flex-wrap: wrap; gap: .8rem; }
 .boton { display: inline-block; border: 1px solid var(--acento); background: var(--acento); color: var(--sobre-acento); text-decoration: none; font-family: var(--mono); font-weight: 650; font-size: .98rem; padding: .8rem 1.3rem; border-radius: var(--radio); }
-.boton:hover { filter: brightness(1.1); }
+.boton:hover { background: color-mix(in srgb, var(--acento) 85%, var(--texto)); } /* sin filter: rompería el clic en toda la tarjeta */
 .boton.hueco { background: none; color: var(--texto); border-color: var(--suave); }
-.boton.hueco:hover { border-color: var(--acento); }
+.boton.hueco:hover { background: none; border-color: var(--acento); }
 #agente-hablar[aria-pressed="true"] { background: none; color: var(--acento); }
 .agente-nota { max-width: 30rem; margin-top: 1.4rem; font-size: .9rem; color: var(--suave); }
 .agente-visor { display: grid; justify-items: center; gap: 1rem; min-width: 0; }
