@@ -109,6 +109,7 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
 .terminal i:first-child { background: var(--acento); }
 .terminal span { margin-left: .5rem; overflow-wrap: anywhere; }
 .terminal span + span { margin-left: auto; white-space: nowrap; }
+.terminal video { display: block; width: 100%; height: auto; background: var(--pieza); }
 .terminal img { display: block; width: 100%; height: auto; filter: grayscale(1); transition: filter .35s; }
 .proyecto:hover img, .proyecto:focus-within img { filter: none; }
 .cifra { display: flex; align-items: center; gap: .9rem; line-height: 1.35; }

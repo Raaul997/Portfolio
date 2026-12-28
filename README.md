@@ -12,6 +12,7 @@ El chatbot necesita un servidor local, así que no basta con abrir `index.html` 
 - **Respuestas del chatbot:** `data/chatbot.md`, con las instrucciones al principio del archivo.
 - **Voz grabada:** guarda el audio en `audio/` y escribe su nombre en la línea `Audio:` de la respuesta. Sin audio, lee la voz del navegador.
 - **Proyectos:** copia el `<article class="proyecto">` de `index.html` y cambia el texto, las etiquetas y la imagen.
+- **Vídeo de un proyecto:** guarda el MP4 en `video/`, sin sonido y de menos de 15 segundos.
 - **Colores:** las variables del principio de `css/estilos.css`.
 - **CV en PDF:** `docs/cv.pdf`. Es la propia página impresa: tras cambiarla, imprímela como PDF y sustituye el archivo.
 

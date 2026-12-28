@@ -25,6 +25,15 @@
         });
       }
     });
+    // Demo visual: solo se reproduce mientras se ve, y nunca con movimiento reducido.
+    const video = document.getElementById('fichajes-video');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) video.play().catch(() => { /* queda la imagen fija */ });
+        else video.pause();
+      }, { threshold: 0.35 }).observe(video);
+    }
+
     // Menú vertical de móvil
     const menu = document.getElementById('menu');
     document.getElementById('menu-abrir').addEventListener('click', () => menu.showModal());

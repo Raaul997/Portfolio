@@ -74,7 +74,11 @@
         </div>
         <figure class="terminal">
           <figcaption><i></i><i></i><i></i><span>~/proyectos/terminal-de-fichajes</span><span data-en="Web + desktop">Web + escritorio</span></figcaption>
-          <img src="img/fichajes.webp" width="1200" height="1001" loading="lazy" alt="Pantalla de la demo con el resumen semanal de fichajes" data-en-alt="Demo screen with the weekly time summary">
+          <!-- Demo visual de 14 s. Para volver a la imagen fija: <img src="img/fichajes.webp" ...> -->
+          <video id="fichajes-video" width="1200" height="1002" poster="img/fichajes.webp" muted loop playsinline preload="none" aria-label="Vídeo sin sonido: se ficha la entrada y la salida, se consultan los registros y se revisa el resumen semanal" data-en-label="Silent video: clocking in and out, checking the records and reviewing the weekly summary">
+            <source src="video/fichajes.mp4" type="video/mp4">
+            <source src="video/fichajes.webm" type="video/webm">
+          </video>
         </figure>
       </article>
     </section>
