@@ -204,7 +204,8 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
 .sobre h2 { margin-bottom: 1.25rem; }
 .sobre p { max-width: 38rem; color: var(--suave); }
 .sobre p + p { margin-top: .9rem; }
-.sobre .lema { max-width: 24ch; margin: 2rem 0 1rem; color: var(--texto); font-size: clamp(1.7rem, 3.6vw, 2.7rem); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+.sobre .antelema { margin-top: 2rem; }
+.sobre .lema { max-width: 24ch; margin: .5rem 0 1rem; color: var(--texto); font-size: clamp(1.7rem, 3.6vw, 2.7rem); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
 .contacto { padding-bottom: 8rem; }
 .contacto address { font-style: normal; display: grid; gap: .6rem; justify-items: start; font-size: 1.25rem; margin-bottom: 2rem; }
 .contacto address a { text-underline-offset: .3em; text-decoration-color: var(--acento); overflow-wrap: anywhere; }

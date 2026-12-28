@@ -171,11 +171,11 @@ Audio:
 Mi idioma nativo es el español y tengo un nivel B1 de inglés.
 
 ## aficiones
-Claves: aficiones, hobbies, hobby, tiempo libre, videojuegos, juegos, anime, juegas, te gusta
+Claves: aficiones, hobbies, hobby, tiempo libre, videojuegos, juegos, anime, deporte, deportes, juegas, te gusta
 Audio:
 Seccion: sobre-mi
 
-Juego a League of Legends, Valorant y Marvel Rivals. Ahí compruebo que la habilidad gana jugadas, pero el equipo gana partidas.
+En mis hobbies de anime, videojuegos y deportes, he aprendido que la habilidad gana jugadas y el equipo gana partidas. Lo compruebo en cada partida de League of Legends, Valorant y Marvel Rivals.
 
 ## contacto
 Pregunta: ¿Cómo te contacto?
