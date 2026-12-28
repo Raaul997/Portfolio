@@ -1,857 +1,319 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="styles/styles.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <title>Portfolio de Raúl López</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Solo se permite contenido de esta misma web: ninguna conexión con servicios externos. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Raúl López | Currículum web</title>
+  <meta name="description" content="Currículum web de Raúl López: desarrollo y diseño web, automatización e inteligencia artificial.">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/pagina.js"></script>
+  <script src="js/demo-fichajes.js"></script>
+  <script src="js/chatbot.js" defer></script>
 </head>
-<!------------------------------------------------------------------------------------------ MODO OSCURO ----------------------------------------------------------------------->
-<body class="dark">
-  <header class="header">
-    <div class="cambio">
-      <div id="cambioContenedor" class="cambioContenedor">
-        <img src="icons/moon.svg" id="sun" class="moon">
-        <p id="cambioTxt" class="cambioTxt">Light Mode</p>
-      </div>
-    </div>
-    <div class="cambio">
-      <div id="cambioIdioma" class="cambioContenedor">
-        <img src="icons/spain.svg" id="eng" class="spain">
-        <p id="cambioIdiomaTxt" class="cambioTxt">English Languague</p>
-      </div>
+<body>
+  <a class="saltar" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <nav aria-label="Secciones">
+      <a href="#experiencia" data-en="Experience">Experiencia</a>
+      <a href="#proyectos" data-en="Projects">Proyectos</a>
+      <a href="#herramientas" data-en="Tools">Herramientas</a>
+      <a href="#formacion" data-en="Education">Formación</a>
+      <a href="#contacto" data-en="Contact">Contacto</a>
+    </nav>
+    <div class="ajustes">
+      <button type="button" id="idioma" lang="en" aria-label="Switch to English">EN</button>
+      <button type="button" id="tema" aria-label="Cambiar entre modo claro y oscuro" data-en-label="Switch between light and dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
     </div>
   </header>
-  <!------------------------------------------------------------------------------------------ CONTENIDO ------------------------------------------------------------------------->
-  <main id="mainEsp">
-    <section class="columna columnaIzq">
-      <!------------------------------------------------------------------------------------- FOTO - PRESENTACION -------------------------------------------------------------------->
-      <article class="tarjeta tarjetaPerfil">
-        <div class="tarjetaImg">
-          <img src="img/profile.jpg" alt="Foto de Raúl">
-        </div>
-        <div class="tarjetaEncabezado">
-          <div class="id">
-            <h2 class="tarjetaTitulo">Raúl</h2>
-            <a href="../Portfolio/docs/cv.pdf" class="proyectoEtiqueta PDF" download>CV</a>
+
+  <main id="contenido">
+    <section class="portada">
+      <img src="img/profile.jpg" width="1004" height="1600" alt="Foto de Raúl López" data-en-alt="Photo of Raúl López">
+      <div>
+        <h1>Raúl López</h1>
+        <p class="oficio" data-en="Web developer and designer">Programador y diseñador web</p>
+        <p class="presentacion" data-en="Since I was a child I have paid more attention to the design of websites, environments and video games than to their stories. Today I build with AI tools, automation and APIs.">Desde bien pequeño me he fijado más en los diseños de las webs, entornos y videojuegos que en la propia historia de los mismos. Hoy construyo con herramientas de IA, automatización y APIs.</p>
+        <p class="acciones">
+          <a class="boton" href="docs/cv.pdf" download="CV-Raul-Lopez.pdf" data-en="Download CV">Descargar CV</a>
+          <a class="enlace" href="https://www.linkedin.com/in/raulopezrojo/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="enlace" href="mailto:raul.lopez.rojo97@gmail.com" data-en="Email">Correo</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="experiencia" class="bloque">
+      <h2 data-en="Experience">Experiencia</h2>
+      <ol class="historial">
+        <li class="actual">
+          <p class="fecha" data-en="Currently">Actualmente</p>
+          <div><h3>Grupo Loang</h3></div>
+        </li>
+        <li>
+          <p class="fecha" data-en="June to November 2025">Junio a noviembre de 2025</p>
+          <div>
+            <h3>Ocaso</h3>
+            <p class="puesto" data-en="Telephone agent and claims manager">Teleoperador y gestor de siniestros</p>
+            <p data-en="Besides handling claims, the team relied on me when the internal application failed, to report the JavaScript error code or other technical problems.">Además de gestionar siniestros, contaban conmigo cuando fallaba la aplicación interna, para enviar el código de error de JavaScript o avisar de problemas técnicos.</p>
           </div>
-          <p class="tarjetaSubtitulo">Programador Web - Diseñador Web</p>
-          <p class="tarjetaSubtitulo">Técnico aux. en Microsistemas y Redes</p>
-          <p class="tarjetaSubtitulo">Preimpresor - Maquetador</p>
-        </div>
-        <div class="tarjetaContacto">
-          <div class="tarjetaLinks">
-            <i class="fa-solid fa-circle-info icon"></i>
-            <a href="https://www.infojobs.net/candidate/cv/view/index.xhtml">Mi Infojobs</a>
+        </li>
+        <li>
+          <p class="fecha" data-en="2020 to 2023">2020 a 2023</p>
+          <div>
+            <h3>Alba Digital</h3>
+            <p class="puesto" data-en="Prepress technician, layout artist and designer">Preimpresor, maquetador y diseñador</p>
+            <p data-en="I worked in every area of a print shop, including customer service.">Toqué todos los campos de trabajo que existen en una imprenta, incluido el trato con el cliente.</p>
           </div>
-          <div class="tarjetaLinks">
-            <i class="fa-brands fa-linkedin fa-lg icon"></i>
-            <a href="https://www.linkedin.com/in/raulopezrojo/">Mi Linkedin</a>
+        </li>
+        <li>
+          <p class="fecha" data-en="September to October 2019">Septiembre a octubre de 2019</p>
+          <div>
+            <h3>NWC10 LAB</h3>
+            <p class="puesto" data-en="Web layout and customer contact">Maquetador web y trato con clientes</p>
+            <p data-en="I laid out and designed applications that were integrated later.">Maqueté y diseñé algunas aplicaciones que se integrarían más adelante.</p>
           </div>
-          <div class="tarjetaLinks">
-            <i class="fas fa-envelope icon"></i>
-            <a href="mailto:raul.lopez.rojo97@gmail.com">raul.lopez.rojo97@gmail.com</a>
+        </li>
+        <li>
+          <p class="fecha" data-en="July 2016">Julio de 2016</p>
+          <div>
+            <h3>Gira Coca-Cola</h3>
+            <p class="puesto" data-en="Assistant IT technician">Técnico auxiliar informático</p>
+            <p data-en="I configured and worked with instant translation devices.">Configuré y trabajé con dispositivos de traducción instantánea.</p>
           </div>
-          <div class="tarjetaLinks">
-            <i class="fas fa-phone-alt icon"></i>
-            <a href="tel:699331291">+34-699331291</a>
+        </li>
+        <li>
+          <p class="fecha" data-en="April to June 2016">Abril a junio de 2016</p>
+          <div>
+            <h3>Factum IT</h3>
+            <p class="puesto" data-en="Development department assistant">Asistente del departamento de desarrollo</p>
+            <p data-en="I contributed ideas and supported the development team.">Aporté ideas y ayudé en tareas de desarrollo.</p>
           </div>
-          <p class="tarjetaTxt">¡Desde bien pequeño me he fijado más en los diseños de las webs, entornos y videojuegos
-            que en la propia historia de los mismos!</p>
-        </div>
-      </article>
-      <!------------------------------------------------------------------------------------- EXPERIENCIA ----------------------------------------------------------------------------->
-      <article class="tarjeta tarjetaExperiencia">
-        <h2 class="tarjetaTitle">Experiencia</h2>
-        <div class="experiencia">
-          <div class="empresa">
-            <p class="nombreEmpresa">OCASO:</p>
-            <img src="img/logo0.webp" alt="Logotipo de la empresa Ocaso S.L." class="experienciaImg">
-          </div>
-          <div class="experienciaInfo">
-            <p class="experienciaTiempo">Junio - Noviembre 2025</p>
-            <h3 class="trabajo">Teleoperador - Gestor de siniestros</h3>
-            <p class="experienciaBreve">No solo me encargaba de lo mencionado anteriormente, también contaban conmigo cuando
-              había algún fallo interno desde la propia aplicación para enviar el código de error de JavaScript o problemas técnicos.
-            </p>
-          </div>
-        </div>
-        <div class="experiencia">
-          <div class="empresa">
-            <p class="nombreEmpresa">Alba Digital:</p>
-            <img src="img/logo.png" alt="Logotipo de la empresa Alba Digital S.L." class="experienciaImg">
-          </div>
-          <div class="experienciaInfo">
-            <p class="experienciaTiempo">2020 - 2023</p>
-            <h3 class="trabajo">Preimpresor - Maquetador - Diseñador</h3>
-            <p class="experienciaBreve">Mi labor en esta empresa me hacía tocar todos los campos de trabajo que existen
-              en una imprenta, incluido el trato a cliente.</p>
-          </div>
-        </div>
-        <div class="experiencia">
-          <div class="empresa">
-            <p class="nombreEmpresa">NWC10 LAB:</p>
-            <img src="img/logo1.png" alt="Logotipo de la empresa Muchacomida" class="experienciaImg comida">
-          </div>
-          <div class="experienciaInfo">
-            <p class="experienciaTiempo">Sept. - Oct. 2019</p>
-            <h3 class="trabajo">Maquetador Web - Trato con clientes</h3>
-            <p class="experienciaBreve">Maquetee y diseñee algunas aplicaciones que se integrarían más adelante</p>
-          </div>
-        </div>
-        <div class="experiencia">
-          <div class="empresa">
-            <p class="nombreEmpresa">GiraCocaCola:</p>
-            <img src="img/logo3.png" alt="Logotipo de la empresa Gira Coca - Cola" class="experienciaImg">
-          </div>
-          <div class="experienciaInfo">
-            <p class="experienciaTiempo">Julio 2016</p>
-            <h3 class="trabajo">Técnico auxiliar informático</h3>
-            <p class="experienciaBreve">Configuré y trabajé con dispositivos de traducción instantánea</p>
-          </div>
-        </div>
-        <div class="experiencia">
-          <div class="empresa">
-            <p class="nombreEmpresa">Factum - IT:</p>
-            <img src="img/logo4.png" alt="Logotipo de la empresa Factum - IT" class="experienciaImg">
-          </div>
-          <div class="experienciaInfo">
-            <p class="experienciaTiempo">Abril - Junio 2016</p>
-            <h3 class="trabajo">Asist. Departamento de Desarrollo</h3>
-            <p class="experienciaBreve">Aporté ideas y ayudé con ideas de desarrollo</p>
-          </div>
-        </div>
-      </article>
-      <!------------------------------------------------------------------------------------------ FORMACION ------------------------------------------------------------------------->
-      <article class="tarjeta tarjetaFormación">
-        <h2 class="tarjetaTitle">Mi Formación</h2>
-         <div class="formacion">
-          <div class="tituloHeader">
-            <h3 class="titulo">Desarrollo de Aplicaciones Web</h3>
-          </div>
-          <div class="formacionInfo">
-            <p class="nombreCentro"><b>iFP.es</b></p>
-            <p class="formacionBreve">Cursando 2º año</p>
-          </div>
-        </div>
-        <div class="formacion">
-          <div class="tituloHeader">
-            <h3 class="titulo">Desarrollo de Aplicaciones Multiplataforma</h3>
-          </div>
-          <div class="formacionInfo">
-            <p class="nombreCentro"><b>I.E.S. El Lago - Cursando</b></p>
-            <p class="formacionBreve"></p>
-          </div>
-        </div>
-        <div class="formacion">
-          <div class="tituloHeader">
-            <h3 class="titulo">Programador y Diseñador Web Profesional</h3>
-          </div>
-          <div class="formacionInfo">
-            <p class="nombreCentro"><b>Deusto Formación</b></p>
-            <p class="formacionBreve"></p>
-          </div>
-        </div>
-        <div class="formacion">
-          <div class="tituloHeader">
-            <h3 class="titulo">Preimpresión Digital</h3>
-          </div>
-          <div class="formacionInfo">
-            <p class="nombreCentro"><b>Ponce de León - 2019 - 2020</b></p>
-            <p class="formacionBreve">Ensamblación de publicaciones electrónicas</p>
-          </div>
-        </div>
-        <div class="formacion">
-          <div class="tituloHeader">
-            <h3 class="titulo">Confección y Publicación Web</h3>
-          </div>
-          <div class="formacionInfo">
-            <p class="nombreCentro"><b>CERONICEX - Marzo - Julio 2019</b></p>
-            <p class="formacionBreve">HTML5, CSS3, JavaScript, Java</p>
-            <p class="formacionBreve">Responsive</p>
-            <p class="formacionBreve">Boostrap, Flexbox</p>
-          </div>
-        </div>
-        <div class="formacion">
-          <div class="tituloHeader">
-            <h3 class="titulo">Técnico aux. en Microsistemas y Redes</h3>
-          </div>
-          <div class="formacionInfo">
-            <p class="nombreCentro"><b>Fundación Tomillo - 2015 - 2016</b></p>
-            <p class="formacionBreve">Linux, Ubuntu, MS2, Windows 2008 Server</p>
-            <p class="formacionBreve">Virtualicación de sistemas operativos</p>
-            <p class="formacionBreve">Proyecto final de curso (TFG)</p>
-          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Solo se añade un proyecto con el visto bueno de Raúl. -->
+    <section id="proyectos" class="bloque">
+      <h2 data-en="Projects">Proyectos</h2>
+      <article class="proyecto">
+        <img src="img/fichajes.webp" width="1200" height="1001" loading="lazy" alt="Pantalla de la demo con el resumen semanal de fichajes" data-en-alt="Demo screen with the weekly time summary">
+        <div>
+          <ul class="etiquetas">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Java</li><li>MySQL</li>
+            <li class="conjunto" data-en="👥 Joint work">👥 Trabajo conjunto</li>
+          </ul>
+          <h3 data-en="Time clock terminal">Terminal de fichajes</h3>
+          <p data-en="Clock-in and clock-out from the web, an administration panel with XML export, and a Java desktop application with weekly hours and incidents.">Entrada y salida desde la web, panel de administración con exportación a XML, y aplicación de escritorio en Java con las horas y las incidencias de la semana.</p>
+          <button type="button" class="boton" id="abrir-demo" aria-haspopup="dialog" data-en="View demo">Ver demo</button>
         </div>
       </article>
     </section>
-    <!------------------------------------------------------------------------------------- HABILIDADES ----------------------------------------------------------------------------->
-    <section class="columna columnaDer">
-      <article class="tarjeta tarjetaHabilidades">
-        <h2 class="tarjetaTitle">Lenguajes</h2>
-        <small>Conocimiento siempre en proceso:</small>
-        <div class="habilidades">
-          <div class="habilidadesEncabezado">
-            <span class="habilidadesPorcentaje">0</span>
-            <span class="habilidadesPorcentaje">90</span>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">HTML</p>
-            <div class="habilidadBarra habilidadBarra90"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">CSS</p>
-            <div class="habilidadBarra habilidadBarra75"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">JavaScript</p>
-            <div class="habilidadBarra habilidadBarra65"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">PHP</p>
-            <div class="habilidadBarra habilidadBarra40"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">Java</p>
-            <div class="habilidadBarra habilidadBarra60"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">MySQL</p>
-            <div class="habilidadBarra habilidadBarra70"></div>
-          </div>
-        </div>
-      </article>
-      <article class="tarjeta tarjetaHabilidades">
-        <h2 class="tarjetaTitle">Programas</h2>
-        <small>Conocimiento básico:</small>
-        <div class="habilidades">
-          <div class="habilidadesEncabezado">
-            <span class="habilidadesPorcentaje">0</span>
-            <span class="habilidadesPorcentaje">90</span>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">Illustrator</p>
-            <div class="habilidadBarra habilidadBarra70"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">Photoshop</p>
-            <div class="habilidadBarra habilidadBarra60"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">VirtualBox</p>
-            <div class="habilidadBarra habilidadBarra70"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">VisualStudio</p>
-            <div class="habilidadBarra habilidadBarra55"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">NetBeans</p>
-            <div class="habilidadBarra habilidadBarra45"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">Eclipse</p>
-            <div class="habilidadBarra habilidadBarra45"></div>
-          </div>
-        </div>
-      </article>
-      <!------------------------------------------------------------------------------------- HOBBIES --------------------------------------------------------------------------------->
-      <article class="tarjeta tarjetaHabilidades">
-        <h2 class="tarjetaTitle">Mis Hobbies</h2>
-        <div class="hobbiesContenido">
-          <div class="hobbiesResumen">
-            <p class="hobbiesTxt">Desde pequeño me tranquilizaban las historias de <b>dibujos y animes</b>. Pero el
-              hobbie que me encanta, son los videojuegos, <b>el League of Legends, Valorant, Marvel Rivals,</b> donde
-              <b>necesitas habilidad propia y un buen juego en equipo para conseguir el mismo fin.</b></p>
-          </div>
-          <div class="tarjeta tarjetaContenido">
-            <div class="slider">
-              <div class="slide-track">
-                <div class="slide">
-                  <img src="img/hobbie6.jpg" alt="" class="stop">
-                </div>
-                <div class="slide">
-                  <img src="img/hobbie5.jpg" alt="" class="stop">
-                </div>
-                <div class="slide">
-                  <img src="img/hobbie4.jpg" alt="" class="stop">
-                </div>
-                <div class="slide">
-                  <img src="img/hobbie3.jpg" alt="" class="stop">
-                </div>
-                <div class="slide">
-                  <img src="img/hobbie2.jpg" alt="" class="stop">
-                </div>
-                <div class="slide">
-                  <img src="img/hobbie1.jpg" alt="" class="stop">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <!------------------------------------------------------------------------------------- WEBS --------------------------------------------------------------------------------->
-      <article class="tarjeta tarjetaWebs">
-        <div class="tarjeta tarjetaWebImg">
-          <img src="img/web6.png" alt="Web enfocada a un entrenador fitnes" class="tarjetaImg">
-        </div>
-        <div class="proyecto">
-          <div class="proyectoEtiquetas">
-            <span class="proyectoEtiqueta">HTML</span>
-            <span class="proyectoEtiqueta">CSS</span>
-            <span class="proyectoEtiqueta">JavaScript</span>
-            <span class="proyectoEtiqueta">Responsive</span>
-          </div>
-          <h2 class="tarjetaTitle">Fit-Pro</h2>
-          <p class="tarjetaTxt">Web enfocada a un entrenador fitnes, donde se buscaba un diseño web enfocado a la propia
-            marca de ropa la cuál está en tendencia últimamente con colores oscuros y colores flúors, así como a todos los 
-            servicios que podría prestar. Donde se ha hecho una guía de estilos gráfico para simular la presentación al cliente</p>
-          <div class="buttons">
-            <a href="indexFit-Pro.html" target="_blank" class="button">Demo</a>
-          </div>
-        </div>
-      </article>
-      <article class="tarjeta tarjetaWebs">
-        <div class="tarjeta tarjetaWebImg">
-          <img src="img/proyecto.png" alt="Proyecto de fichajes de una empresa de hasta 3 Dpt, RRHH, Admins, Usuarios" class="tarjetaImg">
-        </div>
-        <div class="proyecto">
-          <div class="proyectoEtiquetas">
-            <span class="proyectoEtiqueta">HTML</span>
-            <span class="proyectoEtiqueta">CSS</span>
-            <span class="proyectoEtiqueta">JavaScript</span>
-            <span class="proyectoEtiqueta">Java</span>
-            <span class="proyectoEtiqueta">👥</span>
-          </div>
-          <h2 class="tarjetaTitle">Proyecto Terminal De Fichajes</h2>
-          <p class="tarjetaTxt">Proyecto en conjunto con mi compañera de primer año María del Pilar Peña,
-            trabajamos con una interfaz de checkin y checkout (no podrías hacer un Checkout sin hacer el Checkin antes y tampoco fichar con
-            ambos botones a la vez), con el role de la BD de RRHH podrá añadir y modificar roles , nombre, apellidos y DNI de usuarios por si hubiese
-            algún tipo de baja, modificación de plantilla.
-            Hemos usado XAMPP para la BD, Java Interface para la parte de RRHH y HTML, CSS y JavaScript para la interfaz de checkin así como de admins.
-          </p>
-          <div class="buttons">
-            <a href="../Portfolio/docs/Proyecto_terminal_fichajes_Pilar_Raúl.pdf" target="_blank" class="button" download>Descargar</a>
-          </div>
-        </div>
-      </article>
-      <article class="tarjeta tarjetaWebs">
-        <div class="tarjeta tarjetaWebImg">
-          <img src="img/web5.png" alt="Web académica de lenguajes de programación" class="tarjetaImg">
-        </div>
-        <div class="proyecto">
-          <div class="proyectoEtiquetas">
-            <span class="proyectoEtiqueta">HTML</span>
-            <span class="proyectoEtiqueta">CSS</span>
-            <span class="proyectoEtiqueta">JavaScript</span>
-            <span class="proyectoEtiqueta">Responsive</span>
-            <span class="proyectoEtiqueta">👥</span>
-          </div>
-          <h2 class="tarjetaTitle">{Code}Cademy</h2>
-          <p class="tarjetaTxt">Web académica de lenguajes de programación con videos formativos de influencers.</p>
-          <div class="buttons">
-            <a href="indexcode.html" target="_blank" class="button">Demo</a>
-          </div>
-        </div>
-      </article>
-      <article class="tarjeta tarjetaWebs">
-        <div class="tarjeta tarjetaWebImg">
-          <img src="img/web3.png" alt="Web de una hamburgueseria" class="tarjetaImg">
-        </div>
-        <div class="proyecto">
-          <div class="proyectoEtiquetas">
-            <span class="proyectoEtiqueta">HTML</span>
-            <span class="proyectoEtiqueta">CSS</span>
-            <span class="proyectoEtiqueta">JavaScript</span>
-            <span class="proyectoEtiqueta">Responsive</span>
-          </div>
-          <h2 class="tarjetaTitle">Hambrientos</h2>
-          <p class="tarjetaTxt">Web enfocada a una Hamburguesería donde cada mes tienen 3 candidatas a ser la
-            hamburguesa del mes siguiente y donde se puede votar por tu favorita.</p>
-          <div class="buttons">
-            <a href="IndexHambriento.html" target="_blank" class="button">Demo</a>
-          </div>
-        </div>
-      </article>
-      <article class="tarjeta tarjetaWebs">
-        <div class="tarjeta tarjetaWebImg">
-          <img src="img/web4.png" alt="Web de NFTs de Marvel" class="tarjetaImg">
-        </div>
-        <div class="proyecto">
-          <div class="proyectoEtiquetas">
-            <span class="proyectoEtiqueta">HTML</span>
-            <span class="proyectoEtiqueta">CSS</span>
-            <span class="proyectoEtiqueta">Keyframes</span>
-            <span class="proyectoEtiqueta">👥</span>
-          </div>
-          <h2 class="tarjetaTitle">Mendex</h2>
-          <p class="tarjetaTxt">Web de Marvel con colección de NFTs oficiales.</p>
-          <div class="buttons">
-            <a href="indexmarvel.html" target="_blank" class="button">Demo</a>
-          </div>
-        </div>
-      </article>
-      <article class="tarjeta tarjetaWebs">
-        <div class="tarjeta tarjetaWebImg">
-          <img src="img/web2.png" alt="Web de una guarderia" class="tarjetaImg">
-        </div>
-        <div class="proyecto">
-          <div class="proyectoEtiquetas">
-            <span class="proyectoEtiqueta">HTML</span>
-            <span class="proyectoEtiqueta">CSS</span>
-            <span class="proyectoEtiqueta">Responsive</span>
-          </div>
-          <h2 class="tarjetaTitle">Guardería | Casa Jardín</h2>
-          <p class="tarjetaTxt">Web de una guardería.</p>
-          <div class="buttons">
-            <a href="indexguarderia.html" target="_blank" class="button">Demo</a>
-          </div>
-        </div>
-      </article>
-      <article class="tarjeta tarjetaWebs">
-        <div class="tarjeta tarjetaWebImg">
-          <img src="img/web1.png" alt="Web de Marketing de Videojuegos" class="tarjetaImg">
-        </div>
-        <div class="proyecto">
-          <div class="proyectoEtiquetas">
-            <span class="proyectoEtiqueta">HTML</span>
-            <span class="proyectoEtiqueta">CSS</span>
-            <span class="proyectoEtiqueta">Responsive</span>
-          </div>
-          <h2 class="tarjetaTitle">Game Boost</h2>
-          <p class="tarjetaTxt">Web enfocada a una empresa de Marketing de Videojuegos de habla Hispana y a nivel
-            internacional.</p>
-          <div class="buttons">
-            <a href="indexmarketing.html" target="_blank" class="button">Demo</a>
-          </div>
-        </div>
-      </article>
 
-      <article class="tarjeta tarjetaWebs">
-        <div class="tarjeta tarjetaWebImg">
-          <img src="" alt="" class="tarjetaImg">
-        </div>
-        <div class="proyecto">
-          <div class="proyectoEtiquetas">
-            <span class="proyectoEtiqueta">?</span>
-            <span class="proyectoEtiqueta">?</span>
-            <span class="proyectoEtiqueta">?</span>
-            <span class="proyectoEtiqueta">?</span>
+    <section id="herramientas" class="bloque">
+      <h2 data-en="Tools and knowledge">Herramientas y conocimientos</h2>
+      <div class="mosaico">
+        <article class="pieza ancha">
+          <h3 data-en="What I work with">Con lo que trabajo</h3>
+          <ul class="iconos grandes">
+            <li><i class="ico make"></i>Make</li>
+            <li><i class="ico elevenlabs"></i>ElevenLabs</li>
+            <li><i class="ico vscode"></i>Visual Studio Code</li>
+            <li><i class="ico claude"></i>Claude</li>
+          </ul>
+        </article>
+        <article class="pieza media destacada">
+          <h3 data-en="From idea to application with AI">De la idea a la aplicación con IA</h3>
+          <p data-en="I describe what I need in plain language, direct the AI while it writes the code, then test and correct until it works.">Explico lo que necesito en lenguaje natural, dirijo a la IA mientras escribe el código, y pruebo y corrijo hasta que funciona.</p>
+        </article>
+        <article class="pieza media">
+          <h3 data-en="Integrations">Integraciones</h3>
+          <ul class="etiquetas"><li>APIs</li><li>Endpoints</li></ul>
+          <p data-en="Connecting services so that they exchange data.">Conexión de servicios para que intercambien datos entre sí.</p>
+        </article>
+        <article class="pieza media">
+          <h3 data-en="AI management">Gestión de IA</h3>
+          <ul class="etiquetas"><li data-en="Models">Modelos</li><li data-en="Resources">Recursos</li></ul>
+          <p data-en="Choosing the right model for each task and keeping its use under control.">Elegir el modelo adecuado para cada tarea y controlar lo que consume.</p>
+        </article>
+        <article class="pieza media">
+          <h3 data-en="Extending the tools">Ampliar las herramientas</h3>
+          <ul class="etiquetas"><li>Plugins</li><li>Mods</li><li>Skills</li></ul>
+          <p data-en="Adapting the tools to the way I work.">Adaptar las herramientas a mi forma de trabajar.</p>
+        </article>
+        <article class="pieza ancha nas">
+          <div>
+            <h3 data-en="NAS servers">Servidores NAS</h3>
+            <p data-en="I use them at work and at home, where I experiment with my own to build projects.">Los utilizo en la empresa y también en casa, donde experimento con el mío para poder realizar proyectos.</p>
           </div>
-          <h2 class="tarjetaTitle">Shhhhhecreto</h2>
-          <p class="tarjetaTxt">Trabajando en ello...</p>
-          <div class="buttons">
-            <!-- <a href="#" target="_blank" class="button">Demo</a>-->
+          <ul>
+            <li><i class="ico synology"></i><b>Synology</b><span data-en="At work">En la empresa</span></li>
+            <li><i class="ico ugreen"></i><b>Ugreen</b><span data-en="At home">En casa</span></li>
+          </ul>
+        </article>
+        <article class="pieza tercio">
+          <h3 data-en="Languages">Lenguajes</h3>
+          <ul class="iconos">
+            <li><i class="ico html"></i>HTML</li><li><i class="ico css"></i>CSS</li><li><i class="ico javascript"></i>JavaScript</li>
+            <li><i class="ico php"></i>PHP</li><li><i class="ico java"></i>Java</li><li><i class="ico mysql"></i>MySQL</li>
+          </ul>
+        </article>
+        <article class="pieza tercio">
+          <h3 data-en="Design and environments">Diseño y entornos</h3>
+          <ul class="iconos">
+            <li><i class="ico illustrator"></i>Illustrator</li><li><i class="ico photoshop"></i>Photoshop</li><li><i class="ico virtualbox"></i>VirtualBox</li>
+            <li><i class="ico netbeans"></i>NetBeans</li><li><i class="ico eclipse"></i>Eclipse</li>
+          </ul>
+        </article>
+        <article class="pieza tercio">
+          <h3 data-en="Off the clock">Fuera del trabajo</h3>
+          <p data-en="Cartoons, anime and above all video games: League of Legends, Valorant and Marvel Rivals, where you need both individual skill and good teamwork.">Dibujos, anime y, sobre todo, videojuegos: League of Legends, Valorant y Marvel Rivals, donde hacen falta habilidad propia y buen juego en equipo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="formacion" class="bloque">
+      <h2 data-en="Education">Formación</h2>
+      <ol class="historial">
+        <li>
+          <p class="fecha">2026</p>
+          <div>
+            <h3 data-en="Web Application Development">Desarrollo de Aplicaciones Web</h3>
+            <p class="puesto" data-en="iFP, higher vocational qualification completed">iFP, grado superior terminado</p>
           </div>
-        </div>
-      </article>
+        </li>
+        <li>
+          <p class="fecha">2025</p>
+          <div>
+            <h3 data-en="Multiplatform Application Development">Desarrollo de Aplicaciones Multiplataforma</h3>
+            <p class="puesto" data-en="I.E.S. El Lago, first year of higher vocational training">I.E.S. El Lago, primer curso de grado superior</p>
+          </div>
+        </li>
+        <li>
+          <p class="fecha">2022</p>
+          <div>
+            <h3 data-en="Professional Web Programmer and Designer">Programador y Diseñador Web Profesional</h3>
+            <p class="puesto">Deusto Formación</p>
+          </div>
+        </li>
+        <li>
+          <p class="fecha">2020</p>
+          <div>
+            <h3 data-en="Digital Prepress">Preimpresión Digital</h3>
+            <p class="puesto">Ponce de León</p>
+            <p data-en="Text and photo processing, page layout and assembly of electronic publications.">Tratamiento de textos y fotos, compaginación y ensamblado de publicaciones electrónicas.</p>
+          </div>
+        </li>
+        <li>
+          <p class="fecha" data-en="5 months">5 meses</p>
+          <div>
+            <h3 data-en="Web Design and Publishing">Confección y Publicación Web</h3>
+            <p class="puesto">CERONICEX</p>
+            <p data-en="HTML5, CSS3, JavaScript, Java, responsive design, Bootstrap and Flexbox.">HTML5, CSS3, JavaScript, Java, diseño adaptable, Bootstrap y Flexbox.</p>
+          </div>
+        </li>
+        <li>
+          <p class="fecha">2016</p>
+          <div>
+            <h3 data-en="Assistant Technician in Microsystems and Networks">Técnico auxiliar en Microsistemas y Redes</h3>
+            <p class="puesto">Fundación Tomillo</p>
+            <p data-en="Linux, Ubuntu, Windows Server 2008, operating system virtualisation and a final project.">Linux, Ubuntu, Windows Server 2008, virtualización de sistemas operativos y proyecto final de curso.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="contacto" class="bloque contacto">
+      <h2 data-en="Contact">Contacto</h2>
+      <address>
+        <a href="mailto:raul.lopez.rojo97@gmail.com">raul.lopez.rojo97@gmail.com</a>
+        <a href="tel:+34699331291">+34 699 331 291</a>
+        <a href="https://www.linkedin.com/in/raulopezrojo/" target="_blank" rel="noopener">linkedin.com/in/raulopezrojo</a>
+        <span data-en="Madrid. Native Spanish, English B1.">Madrid. Español nativo, inglés B1.</span>
+      </address>
     </section>
   </main>
- <!------------------------------------------------------------------------------------------ INGLÉS ------------------------------------------------------------------------->
- <!------------------------------------------------------------------------------------------ CONTENIDO ------------------------------------------------------------------------->
- <main id="mainEng">
-  <section class="columna columnaIzq">
-    <!------------------------------------------------------------------------------------- FOTO - PRESENTACION -------------------------------------------------------------------->
-    <article class="tarjeta tarjetaPerfil">
-      <div class="tarjetaImg">
-        <img src="img/profile.jpg" alt="Foto de Raúl">
-      </div>
-      <div class="tarjetaEncabezado">
-        <div class="id">
-          <h2 class="tarjetaTitulo">Raúl López</h2>
-          <a href="docs/cv.pdf" class="proyectoEtiqueta PDF" download>CV</a>
-        </div>
-        <p class="tarjetaSubtitulo">Web Developer - Web Designer</p>
-        <p class="tarjetaSubtitulo">Assistant Technician in Microsystems and Networks</p>
-        <p class="tarjetaSubtitulo">Prepress Technician - Layout Designer</p>
-      </div>
-      <div class="tarjetaContacto">
-        <div class="tarjetaLinks">
-          <i class="fa-solid fa-circle-info icon"></i>
-          <a href="https://www.infojobs.net/candidate/cv/view/index.xhtml">My InfoJobs</a>
-        </div>
-        <div class="tarjetaLinks">
-          <i class="fa-brands fa-linkedin fa-lg icon"></i>
-          <a href="https://www.linkedin.com/in/raulopezrojo/">My LinkedIn</a>
-        </div>
-        <div class="tarjetaLinks">
-          <i class="fas fa-envelope icon"></i>
-          <a href="mailto:raul.lopez.rojo97@gmail.com">raul.lopez.rojo97@gmail.com</a>
-        </div>
-        <div class="tarjetaLinks">
-          <i class="fas fa-phone-alt icon"></i>
-          <a href="tel:699331291">+34-699331291</a>
-        </div>
-        <p class="tarjetaTxt">Since I was a child, I have always paid more attention to the design of websites, environments, and video games than to their actual stories!</p>
-      </div>
-    </article>
-    <!------------------------------------------------------------------------------------- EXPERIENCIA ----------------------------------------------------------------------------->
-    <article class="tarjeta tarjetaExperiencia">
-      <h2 class="tarjetaTitle">Experience</h2>
-      <div class="experiencia">
-          <div class="empresa">
-            <p class="nombreEmpresa">OCASO:</p>
-            <img src="img/logo0.webp" alt="Logotipo de la empresa Ocaso S.L." class="experienciaImg">
-          </div>
-          <div class="experienciaInfo">
-            <p class="experienciaTiempo">Junio - Noviembre 2025</p>
-            <h3 class="trabajo">Teleoperator - Claims Manager</h3>
-            <p class="experienciaBreve">Not only was I responsible for the aforementioned tasks, but they also counted on me when there was an internal failure within the application
-               itself to report the JavaScript error code or technical issues.
-            </p>
-          </div>
-        </div>
-      <div class="experiencia">
-        <div class="empresa">
-          <p class="nombreEmpresa">Alba Digital:</p>
-          <img src="img/logo.png" alt="Logotipo de la empresa Alba Digital S.L." class="experienciaImg">
-        </div>
-        <div class="experienciaInfo">
-          <p class="experienciaTiempo">2020 - 2023</p>
-          <h3 class="trabajo">Prepress Technician - Layout Designer - Designer</h3>
-          <p class="experienciaBreve">My role in this company covered all aspects of printing work, including customer service.</p>
-        </div>
-      </div>
-      <div class="experiencia">
-        <div class="empresa">
-          <p class="nombreEmpresa">NWC10 LAB:</p>
-          <img src="img/logo1.png" alt="Logotipo de la empresa Muchacomida" class="experienciaImg comida">
-        </div>
-        <div class="experienciaInfo">
-          <p class="experienciaTiempo">Sept. - Oct. 2019</p>
-          <h3 class="trabajo">Web Layout Designer - Customer Interaction</h3>
-          <p class="experienciaBreve">I structured and designed some applications that were later integrated.</p>
-        </div>
-      </div>
-      <div class="experiencia">
-        <div class="empresa">
-          <p class="nombreEmpresa">GiraCocaCola:</p>
-          <img src="img/logo3.png" alt="Logotipo de la empresa Gira Coca - Cola" class="experienciaImg">
-        </div>
-        <div class="experienciaInfo">
-          <p class="experienciaTiempo">July 2016</p>
-          <h3 class="trabajo">IT Assistant Technician</h3>
-          <p class="experienciaBreve">Configured and worked with instant translation devices.</p>
-        </div>
-      </div>
-      <div class="experiencia">
-        <div class="empresa">
-          <p class="nombreEmpresa">Factum - IT:</p>
-          <img src="img/logo4.png" alt="Logotipo de la empresa Factum - IT" class="experienciaImg">
-        </div>
-        <div class="experienciaInfo">
-          <p class="experienciaTiempo">April - June 2016</p>
-          <h3 class="trabajo">Development Department Assistant</h3>
-          <p class="experienciaBreve">I contributed ideas and helped with development ideas.</p>
-        </div>
-      </div>
-    </article>
-    <!------------------------------------------------------------------------------------------ FORMACION ------------------------------------------------------------------------->
-    <article class="tarjeta tarjetaFormación">
-      <h2 class="tarjetaTitle">Education</h2>
-       <div class="formacion">
-          <div class="tituloHeader">
-            <h3 class="titulo">Web Application Development</h3>
-          </div>
-          <div class="formacionInfo">
-            <p class="nombreCentro"><b>iFP.es</b></p>
-            <p class="formacionBreve">Forming 2º year</p>
-          </div>
-        </div>
-      <div class="formacion">
-        <div class="tituloHeader">
-          <h3 class="titulo">Multiplatform Application Development</h3>
-        </div>
-        <div class="formacionInfo">
-          <p class="nombreCentro"><b>I.E.S. El Lago - Currently Studying</b></p>
-          <p class="formacionBreve"></p>
-        </div>
-      </div>
-      <div class="formacion">
-        <div class="tituloHeader">
-          <h3 class="titulo">Professional Web Programmer and Designer</h3>
-        </div>
-        <div class="formacionInfo">
-          <p class="nombreCentro"><b>Deusto Formación</b></p>
-          <p class="formacionBreve"></p>
-        </div>
-      </div>
-      <div class="formacion">
-        <div class="tituloHeader">
-          <h3 class="titulo">Digital Prepress</h3>
-        </div>
-        <div class="formacionInfo">
-          <p class="nombreCentro"><b>Ponce de León - 2019 - 2020</b></p>
-          <p class="formacionBreve">Electronic publishing assembly</p>
-        </div>
-      </div>
-      <div class="formacion">
-        <div class="tituloHeader">
-          <h3 class="titulo">Web Design and Publishing</h3>
-        </div>
-        <div class="formacionInfo">
-          <p class="nombreCentro"><b>CERONICEX - March - July 2019</b></p>
-          <p class="formacionBreve">HTML5, CSS3, JavaScript, Java</p>
-          <p class="formacionBreve">Responsive</p>
-          <p class="formacionBreve">Boostrap, Flexbox</p>
-        </div>
-      </div>
-      <div class="formacion">
-        <div class="tituloHeader">
-          <h3 class="titulo">Assistant Technician in Microsystems and Networks</h3>
-        </div>
-        <div class="formacionInfo">
-          <p class="nombreCentro"><b>Fundación Tomillo - 2015 - 2016</b></p>
-          <p class="formacionBreve">Linux, Ubuntu, MS2, Windows 2008 Server</p>
-          <p class="formacionBreve">Operating System Virtualization</p>
-          <p class="formacionBreve">Final Course Project (TFG)</p>
-        </div>
-      </div>
-    </article>
-  </section>
-  <!------------------------------------------------------------------------------------- HABILIDADES ----------------------------------------------------------------------------->
-  <section class="columna columnaDer">
-    <article class="tarjeta tarjetaHabilidades">
-      <h2 class="tarjetaTitle">Programming Languages</h2>
-      <small>Knowledge constantly evolving:</small>
-      <div class="habilidades">
-          <div class="habilidadesEncabezado">
-            <span class="habilidadesPorcentaje">0</span>
-            <span class="habilidadesPorcentaje">90</span>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">HTML</p>
-            <div class="habilidadBarra habilidadBarra90"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">CSS</p>
-            <div class="habilidadBarra habilidadBarra75"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">JavaScript</p>
-            <div class="habilidadBarra habilidadBarra65"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">PHP</p>
-            <div class="habilidadBarra habilidadBarra40"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">Java</p>
-            <div class="habilidadBarra habilidadBarra60"></div>
-          </div>
-          <div class="habilidadesContenedor">
-            <p class="habilidadesLenguajes">MySQL</p>
-            <div class="habilidadBarra habilidadBarra70"></div>
-          </div>
-        </div>
-    </article>
-    <article class="tarjeta tarjetaHabilidades">
-      <h2 class="tarjetaTitle">Software</h2>
-      <small>Basic Knowledge:</small>
-      <div class="habilidades">
-        <div class="habilidadesEncabezado">
-          <span class="habilidadesPorcentaje">0</span>
-          <span class="habilidadesPorcentaje">90</span>
-        </div>
-        <div class="habilidadesContenedor">
-          <p class="habilidadesLenguajes">Illustrator</p>
-          <div class="habilidadBarra habilidadBarra70"></div>
-        </div>
-        <div class="habilidadesContenedor">
-          <p class="habilidadesLenguajes">Photoshop</p>
-          <div class="habilidadBarra habilidadBarra60"></div>
-        </div>
-        <div class="habilidadesContenedor">
-          <p class="habilidadesLenguajes">VirtualBox</p>
-          <div class="habilidadBarra habilidadBarra70"></div>
-        </div>
-        <div class="habilidadesContenedor">
-          <p class="habilidadesLenguajes">VisualStudio</p>
-          <div class="habilidadBarra habilidadBarra55"></div>
-        </div>
-        <div class="habilidadesContenedor">
-          <p class="habilidadesLenguajes">NetBeans</p>
-          <div class="habilidadBarra habilidadBarra45"></div>
-        </div>
-        <div class="habilidadesContenedor">
-          <p class="habilidadesLenguajes">Eclipse</p>
-          <div class="habilidadBarra habilidadBarra45"></div>
-        </div>
-      </div>
-    </article>
-    <!------------------------------------------------------------------------------------- HOBBIES --------------------------------------------------------------------------------->
-    <article class="tarjeta tarjetaHabilidades">
-      <h2 class="tarjetaTitle">Hobbies</h2>
-      <div class="hobbiesContenido">
-        <div class="hobbiesResumen">
-          <p class="hobbiesTxt">Since childhood, I found comfort in animated stories and anime. But my favorite hobby is video games
-            <b>League of Legends, Valorant, Marvel Rivals</b>where you need both individual skill and strong teamwork to achieve a common goal.</b></p>
-        </div>
-        <div class="tarjeta tarjetaContenido">
-          <div class="slider">
-            <div class="slide-track">
-              <div class="slide">
-                <img src="img/hobbie6.jpg" alt="" class="stop">
-              </div>
-              <div class="slide">
-                <img src="img/hobbie5.jpg" alt="" class="stop">
-              </div>
-              <div class="slide">
-                <img src="img/hobbie4.jpg" alt="" class="stop">
-              </div>
-              <div class="slide">
-                <img src="img/hobbie3.jpg" alt="" class="stop">
-              </div>
-              <div class="slide">
-                <img src="img/hobbie2.jpg" alt="" class="stop">
-              </div>
-              <div class="slide">
-                <img src="img/hobbie1.jpg" alt="" class="stop">
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-    <!------------------------------------------------------------------------------------- WEBS --------------------------------------------------------------------------------->
-    <article class="tarjeta tarjetaWebs">
-        <div class="tarjeta tarjetaWebImg">
-          <img src="img/web6.png" alt="Web about trainer fitnes" class="tarjetaImg">
-        </div>
-        <div class="proyecto">
-          <div class="proyectoEtiquetas">
-            <span class="proyectoEtiqueta">HTML</span>
-            <span class="proyectoEtiqueta">CSS</span>
-            <span class="proyectoEtiqueta">JavaScript</span>
-            <span class="proyectoEtiqueta">Responsive</span>
-          </div>
-          <h2 class="tarjetaTitle">Fit-Pro</h2>
-          <p class="tarjetaTxt">A website focused on a fitness trainer, where a web design was sought that highlights the clothing brand itself, which has recently been trending 
-            with dark colors and fluorescent tones, as well as all the services that could be offered. A graphic style guide has been created to simulate the presentation to the client.</p>
-          <div class="buttons">
-            <a href="indexFit-Pro.html" target="_blank" class="button">Demo</a>
-          </div>
-        </div>
-    </article>
-    <article class="tarjeta tarjetaWebs">
-      <div class="tarjeta tarjetaWebImg">
-        <img src="img/web5.png" alt="Web about learning programming" class="tarjetaImg">
-      </div>
-      <div class="proyecto">
-        <div class="proyectoEtiquetas">
-          <span class="proyectoEtiqueta">HTML</span>
-          <span class="proyectoEtiqueta">CSS</span>
-          <span class="proyectoEtiqueta">JavaScript</span>
-          <span class="proyectoEtiqueta">Responsive</span>
-          <span class="proyectoEtiqueta">👥</span>
-        </div>
-        <h2 class="tarjetaTitle">{Code}Cademy</h2>
-        <p class="tarjetaTxt">An educational website about programming languages, featuring training videos from influencers.</p>
-        <div class="buttons">
-          <a href="indexcode.html" target="_blank" class="button">Demo</a>
-        </div>
-      </div>
-    </article>
 
-    <article class="tarjeta tarjetaWebs">
-      <div class="tarjeta tarjetaWebImg">
-        <img src="img/web3.png" alt="Web about burger restaurant" class="tarjetaImg">
+  <!-- Demo del terminal de fichajes: datos inventados, sin base de datos -->
+  <dialog class="demo" id="demo-fichajes" aria-labelledby="demo-titulo">
+    <header>
+      <div>
+        <h2 id="demo-titulo" data-en="Time clock terminal">Terminal de fichajes</h2>
+        <p data-en="Simulation with made-up data">Simulación con datos inventados</p>
       </div>
-      <div class="proyecto">
-        <div class="proyectoEtiquetas">
-          <span class="proyectoEtiqueta">HTML</span>
-          <span class="proyectoEtiqueta">CSS</span>
-          <span class="proyectoEtiqueta">JavaScript</span>
-          <span class="proyectoEtiqueta">Responsive</span>
+      <button type="button" id="demo-cerrar" aria-label="Cerrar la demo" data-en-label="Close the demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <nav aria-label="Pasos de la demo" data-en-label="Demo steps">
+      <button type="button" data-paso="0" data-en="1. Clock in">1. Fichar</button>
+      <button type="button" data-paso="1" data-en="2. Records">2. Registros</button>
+      <button type="button" data-paso="2" data-en="3. Summary">3. Resumen</button>
+    </nav>
+    <div class="demo-cuerpo">
+      <section data-panel="0">
+        <p data-en="It is Friday. Choose an employee and a time, then clock in. Clocking out is only possible after clocking in.">Es viernes. Elige un empleado y una hora, y ficha. No se puede registrar la salida sin haber registrado antes la entrada.</p>
+        <div class="demo-campos">
+          <label><span data-en="Employee">Empleado</span><select id="demo-empleado"></select></label>
+          <label><span data-en="Time">Hora</span><input type="time" id="demo-hora"></label>
         </div>
-        <h2 class="tarjetaTitle">Hambrientos</h2>
-        <p class="tarjetaTxt"> A website for a burger restaurant where customers vote each month for the next "Burger of the Month."</p>
-        <div class="buttons">
-          <a href="IndexHambriento.html" target="_blank" class="button">Demo</a>
+        <div class="demo-fichar">
+          <button type="button" class="boton" id="demo-entrada" data-en="Clock in">Entrada</button>
+          <button type="button" class="boton" id="demo-salida" data-en="Clock out">Salida</button>
         </div>
-      </div>
-    </article>
+        <p class="demo-aviso" id="demo-aviso" role="status"></p>
+        <button type="button" class="demo-texto" id="demo-reiniciar" data-en="Restart the demo">Reiniciar la demo</button>
+      </section>
+      <section data-panel="1" hidden>
+        <p data-en="The administrator sees every record and can download them.">El administrador ve todos los fichajes y puede descargarlos.</p>
+        <button type="button" class="demo-texto" id="demo-xml" data-en="Download XML">Descargar XML</button>
+        <table>
+          <thead><tr><th data-en="Employee">Empleado</th><th data-en="Type">Tipo</th><th data-en="Day">Día</th><th data-en="Time">Hora</th></tr></thead>
+          <tbody id="demo-registros"></tbody>
+        </table>
+      </section>
+      <section data-panel="2" hidden>
+        <p data-en="Human resources reviews the week. Clocking in after 08:10 or out before 17:00 counts as an incident.">Recursos humanos revisa la semana. Entrar después de las 08:10 o salir antes de las 17:00 cuenta como incidencia.</p>
+        <table>
+          <thead><tr><th data-en="Employee">Empleado</th><th data-en="Hours">Horas</th><th data-en="Status">Estado</th></tr></thead>
+          <tbody id="demo-resumen"></tbody>
+        </table>
+      </section>
+    </div>
+    <footer>
+      <button type="button" class="demo-texto" id="demo-anterior" data-en="Back">Anterior</button>
+      <button type="button" class="boton" id="demo-siguiente">Siguiente</button>
+    </footer>
+  </dialog>
 
-    <article class="tarjeta tarjetaWebs">
-      <div class="tarjeta tarjetaWebImg">
-        <img src="img/web4.png" alt="Web about NFTs of Marvel" class="tarjetaImg">
-      </div>
-      <div class="proyecto">
-        <div class="proyectoEtiquetas">
-          <span class="proyectoEtiqueta">HTML</span>
-          <span class="proyectoEtiqueta">CSS</span>
-          <span class="proyectoEtiqueta">Keyframes</span>
-          <span class="proyectoEtiqueta"> 👥 </span>
-        </div>
-        <h2 class="tarjetaTitle">Mendex</h2>
-        <p class="tarjetaTxt">A Marvel website featuring an official NFT collection.</p>
-        <div class="buttons">
-          <a href="indexmarvel.html" target="_blank" class="button">Demo</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="tarjeta tarjetaWebs">
-      <div class="tarjeta tarjetaWebImg">
-        <img src="img/web2.png" alt="Web from garden-children" class="tarjetaImg">
-      </div>
-      <div class="proyecto">
-        <div class="proyectoEtiquetas">
-          <span class="proyectoEtiqueta">HTML</span>
-          <span class="proyectoEtiqueta">CSS</span>
-          <span class="proyectoEtiqueta">Responsive</span>
-        </div>
-        <h2 class="tarjetaTitle">Casa Jardín | Nursery</h2>
-        <p class="tarjetaTxt">A website for a daycare center.</p>
-        <div class="buttons">
-          <a href="indexguarderia.html" target="_blank" class="button">Demo</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="tarjeta tarjetaWebs">
-      <div class="tarjeta tarjetaWebImg">
-        <img src="img/web1.png" alt="Web of Marketing about Videogames" class="tarjetaImg">
-      </div>
-      <div class="proyecto">
-        <div class="proyectoEtiquetas">
-          <span class="proyectoEtiqueta">HTML</span>
-          <span class="proyectoEtiqueta">CSS</span>
-          <span class="proyectoEtiqueta">Responsive</span>
-        </div>
-        <h2 class="tarjetaTitle">Game Boost</h2>
-        <p class="tarjetaTxt">A website for a Spanish-speaking, international video game marketing company.</p>
-        <div class="buttons">
-          <a href="indexmarketing.html" target="_blank" class="button">Demo</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="tarjeta tarjetaWebs">
-      <div class="tarjeta tarjetaWebImg">
-        <img src="" alt="" class="tarjetaImg">
-      </div>
-      <div class="proyecto">
-        <div class="proyectoEtiquetas">
-          <span class="proyectoEtiqueta">?</span>
-          <span class="proyectoEtiqueta">?</span>
-          <span class="proyectoEtiqueta">?</span>
-          <span class="proyectoEtiqueta">?</span>
-        </div>
-        <h2 class="tarjetaTitle">Shhhhhecret</h2>
-        <p class="tarjetaTxt">Working on it...</p>
-        <div class="buttons">
-          <!-- <a href="#" target="_blank" class="button">Demo</a>-->
-        </div>
-      </div>
-    </article>
-  </section>
-</main>
-  <script src="js/main1.js"></script>
+  <!-- Chatbot: responde con los textos de data/chatbot.md, sin servicios externos -->
+  <aside class="chat" lang="es" aria-label="Asistente de Raúl">
+    <section class="ventana" id="ventana" role="dialog" aria-label="Chat con el asistente de Raúl" hidden>
+      <header>
+        <p>Asistente de Raúl</p>
+        <button type="button" id="chat-audio" aria-pressed="false" aria-label="Leer las respuestas en voz alta" title="Voz">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondas" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mudo" d="m16 9.5 5 5m0-5-5 5"/></svg>
+        </button>
+        <button type="button" id="chat-minimizar" aria-label="Minimizar" title="Minimizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18h14"/></svg></button>
+        <button type="button" id="chat-cerrar" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="mensajes" id="mensajes" role="log" tabindex="0" aria-label="Conversación"></div>
+      <div class="sugerencias" id="sugerencias"></div>
+      <p class="estado" id="chat-estado" role="status"></p>
+      <form id="chat-form">
+        <button type="button" id="chat-micro" aria-pressed="false" aria-label="Hablar con el asistente" title="Hablar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+        </button>
+        <input id="chat-texto" type="text" maxlength="200" autocomplete="off" placeholder="Escribe tu pregunta" aria-label="Escribe tu pregunta">
+        <button type="submit" aria-label="Enviar" title="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+      </form>
+    </section>
+    <button type="button" class="lanzador" id="lanzador" aria-expanded="false" aria-controls="ventana">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.5L7 20v-4H4z"/></svg>
+      <span id="lanzador-texto">Pregúntame</span>
+    </button>
+  </aside>
 </body>
-
 </html>

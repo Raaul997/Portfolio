@@ -1,0 +1,316 @@
+// Chatbot sin IA: busca la respuesta en data/chatbot.md por palabras clave.
+// La voz sale de un audio grabado o, si no lo hay, del lector del navegador.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const ventana = $('ventana');
+  const mensajes = $('mensajes');
+  const sugerencias = $('sugerencias');
+  const estado = $('chat-estado');
+  const entrada = $('chat-texto');
+  const lanzador = $('lanzador');
+  const Reconocimiento = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  let respuestas = null;
+  let conVoz = false;
+  let conversando = false; // conversación por micrófono: escucha, responde y vuelve a escuchar
+  let escucha = null;
+  let audio = null;
+  let turno = 0; // cambia al callar, para ignorar avisos de una locución anterior
+  let ultima = null;
+
+  // ---------- Respuestas ----------
+  const VACIAS = new Set('a al ante con de del el en es esta este esto ha he la las lo los me mi mis o para por que se si su sus te tu tus un una unas unos y ya'.split(' '));
+
+  const palabras = (texto) => texto
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+
+  // Reduce cada palabra a su raíz aproximada: "estudios" y "estudiado" coinciden.
+  const raiz = (p) => {
+    const singular = p.length > 3 ? p.replace(/s$/, '') : p;
+    return singular.length > 6 ? singular.slice(0, 6) : singular;
+  };
+  const raices = (texto) => {
+    const todas = palabras(texto);
+    const utiles = todas.filter((p) => !VACIAS.has(p));
+    return (utiles.length ? utiles : todas).map(raiz);
+  };
+
+  const leerMd = (md) => md
+    .replace(/\r/g, '')
+    .split(/^---$/m).slice(1).join('---')
+    .split(/^## /m).slice(1)
+    .map((bloque) => {
+      const [id, ...lineas] = bloque.split('\n');
+      const campos = {};
+      const texto = [];
+      lineas.forEach((linea) => {
+        const campo = linea.match(/^(Pregunta|Claves|Audio):\s*(.*)$/);
+        if (campo) campos[campo[1]] = campo[2].trim();
+        else if (linea.trim()) texto.push(linea.trim());
+      });
+      return {
+        id: id.trim(),
+        pregunta: campos.Pregunta || '',
+        audio: campos.Audio || '',
+        claves: (campos.Claves || '').split(',').map((c) => raices(c)).filter((c) => c.length),
+        texto: texto.join(' '),
+      };
+    });
+
+  const buscar = (pregunta) => {
+    const dichas = new Set(raices(pregunta));
+    let mejor = null;
+    let mejorNota = 0;
+    respuestas.forEach((r) => {
+      // Una frase completa pesa más que varias palabras sueltas.
+      const vistas = new Set();
+      let nota = 0;
+      r.claves.forEach((clave) => {
+        const id = clave.join(' ');
+        if (vistas.has(id) || !clave.every((p) => dichas.has(p))) return;
+        vistas.add(id);
+        nota += clave.length ** 2;
+      });
+      // El saludo o el agradecimiento no deben tapar una pregunta de verdad.
+      if (['saludo', 'gracias', 'despedida'].includes(r.id)) nota = Math.min(nota, 0.5);
+      // En caso de empate gana la última: en el MD van primero las respuestas generales.
+      if (nota && nota >= mejorNota) { mejor = r; mejorNota = nota; }
+    });
+    return mejor || porId('no-entiendo');
+  };
+  const porId = (id) => respuestas.find((r) => r.id === id);
+
+  const cargar = async () => {
+    if (respuestas) return true;
+    try {
+      const res = await fetch('data/chatbot.md');
+      if (!res.ok) throw new Error(res.status);
+      respuestas = leerMd(await res.text());
+      return true;
+    } catch {
+      decir('No he podido cargar mis respuestas. Recarga la página para intentarlo de nuevo.');
+      return false;
+    }
+  };
+
+  // ---------- Ventana ----------
+  const pintar = () => {
+    const abierta = !ventana.hidden;
+    const hablando = lanzador.dataset.modo;
+    lanzador.setAttribute('aria-expanded', String(abierta));
+    $('lanzador-texto').textContent = { voz: 'Hablando…', micro: 'Escuchando…' }[hablando] || 'Pregúntame';
+    $('chat-audio').setAttribute('aria-pressed', String(conVoz));
+    $('chat-micro').setAttribute('aria-pressed', String(conversando));
+    $('chat-micro').setAttribute('aria-label', conversando ? 'Terminar la conversación por voz' : 'Hablar con el asistente');
+  };
+  const modo = (valor) => {
+    lanzador.dataset.modo = valor;
+    estado.textContent = valor === 'micro' ? 'Te escucho. Habla cuando quieras.' : '';
+    pintar();
+  };
+
+  const burbuja = (texto, clase) => {
+    const p = document.createElement('p');
+    p.className = clase;
+    // Una frase por elemento, para marcar la que se está leyendo.
+    (texto.match(/[^.!?]+[.!?]+(?=\s|$)\s*|.+$/g) || [texto]).forEach((frase) => {
+      const s = document.createElement('span');
+      s.textContent = frase;
+      p.append(s);
+    });
+    mensajes.append(p);
+    mensajes.scrollTop = mensajes.scrollHeight;
+    return p;
+  };
+  const decir = (texto) => burbuja(texto, 'suyo');
+
+  const botones = (lista) => {
+    sugerencias.replaceChildren(...lista.map(([texto, accion]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = texto;
+      b.addEventListener('click', accion);
+      return b;
+    }));
+  };
+  const proponer = () => botones(respuestas
+    .filter((r) => r.pregunta)
+    .map((r) => [r.pregunta, () => { terminarConversacion(); preguntar(r.pregunta, r); }]));
+
+  const abrir = async () => {
+    ventana.hidden = false;
+    pintar();
+    if (!mensajes.childElementCount && await cargar() && !mensajes.childElementCount) {
+      const r = porId('saludo');
+      ultima = { r, p: decir(r.texto) };
+      decir('¿Prefieres leer mis respuestas o escucharlas?');
+      botones([
+        ['Leer', () => { proponer(); entrada.focus(); }],
+        ['Escuchar', () => { proponer(); conVoz = true; hablar(); }],
+      ]);
+    }
+    mensajes.scrollTop = mensajes.scrollHeight;
+    $('chat-minimizar').focus();
+  };
+  // Minimizar no corta la voz ni la conversación.
+  const minimizar = () => { ventana.hidden = true; pintar(); lanzador.focus(); };
+  const cerrar = () => {
+    terminarConversacion();
+    callar();
+    conVoz = false;
+    ultima = null;
+    mensajes.replaceChildren();
+    sugerencias.replaceChildren();
+    entrada.value = '';
+    minimizar();
+  };
+
+  const preguntar = async (texto, respuesta) => {
+    callar();
+    burbuja(texto, 'mio');
+    if (!await cargar()) return terminarConversacion();
+    const r = respuesta || buscar(texto);
+    ultima = { r, p: decir(r.texto) };
+    proponer();
+    if (conVoz) hablar();
+  };
+
+  // ---------- Voz ----------
+  const callar = () => {
+    turno += 1;
+    if (audio) { audio.pause(); audio = null; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    mensajes.querySelectorAll('.leyendo').forEach((s) => s.classList.remove('leyendo'));
+    if (lanzador.dataset.modo === 'voz') modo('');
+  };
+
+  const hablar = () => {
+    if (!ultima) return;
+    callar();
+    const mio = turno;
+    const { r, p } = ultima;
+    const fin = (aviso) => {
+      if (mio !== turno) return;
+      callar();
+      if (aviso) estado.textContent = aviso;
+      if (conversando) escuchar();
+    };
+    modo('voz');
+    if (r.audio) {
+      audio = new Audio(`audio/${encodeURIComponent(r.audio)}`);
+      audio.onended = () => fin();
+      // Si el audio falta o no se puede reproducir, lee el navegador.
+      audio.play().catch(() => { if (mio === turno) { audio = null; leer([...p.children], mio, fin); } });
+    } else {
+      leer([...p.children], mio, fin);
+    }
+  };
+
+  const vozEspanola = () => {
+    const voces = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith('es'));
+    return voces.find((v) => v.localService && /es[-_]es/i.test(v.lang))
+      || voces.find((v) => /es[-_]es/i.test(v.lang)) || voces[0];
+  };
+
+  const leer = (frases, mio, fin) => {
+    const sinVoz = 'Este navegador no puede leer en voz alta. Tienes la respuesta escrita.';
+    if (!window.speechSynthesis) return fin(sinVoz);
+    const voz = vozEspanola();
+    const siguiente = (i) => {
+      if (mio !== turno) return;
+      if (i > 0) frases[i - 1].classList.remove('leyendo');
+      if (i === frases.length) return fin();
+      const u = new SpeechSynthesisUtterance(frases[i].textContent);
+      u.lang = 'es-ES';
+      if (voz) u.voice = voz;
+      // Algunos navegadores sin voces instaladas no avisan del fallo.
+      let empezo = false;
+      const espera = setTimeout(() => { if (mio === turno) fin(sinVoz); }, 5000);
+      u.onstart = () => { empezo = true; clearTimeout(espera); if (mio === turno) frases[i].classList.add('leyendo'); };
+      u.onend = () => {
+        clearTimeout(espera);
+        if (empezo) siguiente(i + 1);
+        else if (mio === turno) fin(sinVoz);
+      };
+      u.onerror = () => { clearTimeout(espera); if (mio === turno) fin(sinVoz); };
+      speechSynthesis.speak(u);
+    };
+    siguiente(0);
+  };
+
+  // ---------- Micrófono ----------
+  const terminarConversacion = () => {
+    conversando = false;
+    if (escucha) { const e = escucha; escucha = null; e.abort(); }
+    if (lanzador.dataset.modo === 'micro') modo('');
+    pintar();
+  };
+
+  const escuchar = () => {
+    const e = new Reconocimiento();
+    escucha = e;
+    e.lang = 'es-ES';
+    e.interimResults = false;
+    let oido = '';
+    let aviso = 'No te he oído. Pulsa el micrófono para volver a intentarlo.';
+    e.onresult = (ev) => { oido = ev.results[0][0].transcript.trim(); };
+    e.onerror = (ev) => {
+      if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') aviso = 'No tengo permiso para usar el micrófono. Puedes activarlo en el navegador o escribirme.';
+      else if (ev.error === 'audio-capture') aviso = 'No encuentro ningún micrófono. Puedes escribirme.';
+      else if (ev.error !== 'no-speech') aviso = 'El reconocimiento de voz no está disponible ahora. Puedes escribirme.';
+    };
+    e.onend = () => {
+      if (escucha !== e) return;
+      escucha = null;
+      if (oido) { modo(''); preguntar(oido); return; }
+      terminarConversacion();
+      estado.textContent = aviso;
+    };
+    modo('micro');
+    try { e.start(); } catch { terminarConversacion(); estado.textContent = 'No he podido activar el micrófono. Puedes escribirme.'; }
+  };
+
+  // ---------- Botones ----------
+  lanzador.addEventListener('click', () => (ventana.hidden ? abrir() : minimizar()));
+  $('chat-minimizar').addEventListener('click', minimizar);
+  $('chat-cerrar').addEventListener('click', cerrar);
+  ventana.addEventListener('keydown', (e) => { if (e.key === 'Escape') minimizar(); });
+
+  $('chat-audio').addEventListener('click', () => {
+    conVoz = !conVoz;
+    if (conVoz) hablar();
+    else { terminarConversacion(); callar(); }
+    pintar();
+  });
+
+  $('chat-micro').addEventListener('click', () => {
+    if (conversando) { terminarConversacion(); callar(); return; }
+    if (!Reconocimiento) {
+      estado.textContent = 'Este navegador no permite hablar con el asistente. Prueba con Chrome, Edge o Safari, o escríbeme.';
+      return;
+    }
+    callar();
+    if (!mensajes.querySelector('.nota')) {
+      burbuja('Para entenderte, el navegador puede enviar el audio a su propio servicio de voz. Esta web no lo guarda.', 'nota');
+    }
+    conVoz = true;
+    conversando = true;
+    escuchar();
+  });
+
+  $('chat-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const texto = entrada.value.trim();
+    if (!texto) return;
+    entrada.value = '';
+    terminarConversacion();
+    preguntar(texto);
+  });
+
+  window.addEventListener('pagehide', () => { terminarConversacion(); callar(); });
+  if (window.speechSynthesis) speechSynthesis.getVoices(); // adelanta la carga de voces
+})();
