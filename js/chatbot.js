@@ -116,6 +116,8 @@
     estado.textContent = texto;
     if (texto) subtitulo.textContent = texto;
   };
+  // Volumen de la voz, de 0 a 1. La esfera de la portada se mueve con él.
+  const nivel = (v) => { document.documentElement.dispatchEvent(new CustomEvent('voz', { detail: v })); };
   const modo = (valor) => {
     lanzador.dataset.modo = valor;
     document.documentElement.dataset.agente = valor; // anima la portada
@@ -220,12 +222,34 @@
     modo('voz');
     if (r.audio) {
       audio = new Audio(`audio/${encodeURIComponent(r.audio)}`);
+      medir(audio);
       audio.onended = () => fin();
       // Si el audio falta o no se puede reproducir, lee el navegador.
       audio.play().catch(() => { if (mio === turno) { audio = null; leer([...p.children], mio, fin); } });
     } else {
       leer([...p.children], mio, fin);
     }
+  };
+
+  // Mide el volumen real de los audios grabados.
+  let contexto = null;
+  const medir = (el) => {
+    try {
+      contexto ||= new AudioContext();
+      contexto.resume();
+      const analizador = contexto.createAnalyser();
+      analizador.fftSize = 512;
+      contexto.createMediaElementSource(el).connect(analizador).connect(contexto.destination);
+      const datos = new Uint8Array(analizador.fftSize);
+      const leerNivel = () => {
+        if (audio !== el) return;
+        analizador.getByteTimeDomainData(datos);
+        const media = Math.sqrt(datos.reduce((t, v) => t + ((v - 128) / 128) ** 2, 0) / datos.length);
+        nivel(Math.min(1, media * 5));
+        requestAnimationFrame(leerNivel);
+      };
+      leerNivel();
+    } catch { /* sin medidor, la esfera se mueve sola */ }
   };
 
   const vozEspanola = () => {
@@ -249,6 +273,7 @@
       let empezo = false;
       const espera = setTimeout(() => { if (mio === turno) fin(sinVoz); }, 5000);
       u.onstart = () => { empezo = true; clearTimeout(espera); if (mio === turno) { frases[i].classList.add('leyendo'); subtitulo.textContent = frases[i].textContent; } };
+      u.onboundary = () => nivel(1); // un impulso por palabra
       u.onend = () => {
         clearTimeout(espera);
         if (empezo) siguiente(i + 1);

@@ -36,7 +36,7 @@ Pregunta: ¿Quién eres?
 Claves: quien eres, quien es raul, raul lopez, sobre ti, sobre raul, hablame de ti, presentate, preséntate, a que te dedicas, a que se dedica, cuentame de ti, perfil
 Audio:
 
-Soy Raúl López, programador y diseñador web de Madrid. Desde pequeño me he fijado más en el diseño de las webs y los videojuegos que en su historia. Hoy construyo con herramientas de IA, automatización y APIs.
+Soy Raúl López, desarrollador web, de IA y de automatizaciones, y vivo en Madrid. Desde pequeño me he fijado más en el diseño de las webs y los videojuegos que en su historia.
 
 ## experiencia
 Pregunta: ¿Dónde has trabajado?
@@ -44,21 +44,21 @@ Claves: experiencia, trabajo, trabajado, donde has trabajado, laboral, empleo, e
 Audio:
 Seccion: experiencia
 
-Actualmente trabajo en Grupo Loang. Antes fui teleoperador y gestor de siniestros en Ocaso, y preimpresor, maquetador y diseñador en Alba Digital. También pasé por NWC10 LAB, la Gira Coca-Cola y Factum IT.
+Actualmente soy desarrollador en Grupo Loang. Antes fui teleoperador y gestor de siniestros en Ocaso, y preimpresor, maquetador y diseñador en Alba Digital. También pasé por NWC10 LAB, la Gira Coca-Cola y Factum IT.
 
 ## actualidad
 Claves: actualmente, actual, trabajo actual, trabajas ahora, trabaja ahora, donde trabajas, donde trabaja, loang, grupo loang, desde cuando, ahora mismo
 Audio:
 Seccion: experiencia
 
-Actualmente trabajo en Grupo Loang.
+Actualmente soy desarrollador en Grupo Loang. Creo automatizaciones y gestiono IA y agentes de IA.
 
 ## ocaso
 Claves: ocaso, siniestros, teleoperador, seguros
 Audio:
 Seccion: experiencia
 
-En Ocaso fui teleoperador y gestor de siniestros, de junio a noviembre de 2025. También contaban conmigo cuando fallaba la aplicación interna, para informar del error técnico.
+En Ocaso fui teleoperador y gestor de siniestros, de junio a noviembre de 2025. Era uno de los encargados de contactar con el soporte técnico cuando la aplicación o el software interno fallaba.
 
 ## alba-digital
 Claves: alba, alba digital, imprenta, preimpresor, maquetador
@@ -106,7 +106,7 @@ Trabajo con Make para automatizar, ElevenLabs para voz, Visual Studio Code para 
 
 ## inteligencia-artificial
 Pregunta: ¿Cómo trabajas con la IA?
-Claves: ia, inteligencia artificial, modelos, recursos, gestion de modelos, prompts, crear aplicaciones con ia
+Claves: ia, inteligencia artificial, agentes, modelos, recursos, gestion de modelos, prompts, crear aplicaciones con ia
 Audio:
 Seccion: herramientas
 
@@ -173,7 +173,7 @@ Mi idioma nativo es el español y tengo un nivel B1 de inglés.
 Claves: aficiones, hobbies, hobby, tiempo libre, videojuegos, juegos, anime, juegas, te gusta
 Audio:
 
-Me gustan los dibujos, el anime y, sobre todo, los videojuegos. Juego a League of Legends, Valorant y Marvel Rivals, donde hacen falta habilidad propia y buen juego en equipo.
+Juego a League of Legends, Valorant y Marvel Rivals. Ahí compruebo que la habilidad gana jugadas, pero el equipo gana partidas.
 
 ## contacto
 Pregunta: ¿Cómo te contacto?

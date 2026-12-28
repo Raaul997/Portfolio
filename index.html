@@ -31,6 +31,7 @@
       <button type="button" id="tema" aria-label="Cambiar entre modo claro y oscuro" data-en-label="Switch between light and dark mode">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
       </button>
+      <button type="button" id="menu-abrir" aria-haspopup="dialog" aria-label="Abrir el menú" data-en-label="Open the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
   </header>
 
@@ -38,15 +39,19 @@
     <section class="agente" id="inicio">
       <div class="agente-texto">
         <h1>Raúl López</h1>
-        <p class="oficio" data-en="Web developer and designer. I build with AI, automation and APIs.">Programador y diseñador web. Construyo con IA, automatización y APIs.</p>
+        <p class="oficio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M13.5 4l-3 16"/></svg>
+          <span class="oficio-fijo" data-en="Web, AI and automation developer">Desarrollador web, de IA y de automatizaciones</span>
+          <span class="oficio-escrito" id="escrito" aria-hidden="true"></span>
+        </p>
         <div class="acciones">
           <button type="button" class="boton" id="agente-hablar" data-en="Talk to my portfolio">Habla con mi portfolio</button>
-          <button type="button" class="boton hueco" id="agente-escribir" data-en="I'd rather type">Prefiero escribir</button>
+          <button type="button" class="boton hueco" id="agente-escribir" data-en="Ask directly">Preguntar directamente</button>
         </div>
         <p class="agente-nota" data-en="The assistant speaks Spanish. The browser will ask for your microphone and may send the audio to its own speech service. This site does not store it.">El navegador te pedirá permiso para usar el micrófono y puede enviar el audio a su propio servicio de voz. Esta web no lo guarda.</p>
       </div>
       <div class="agente-visor">
-        <pre id="onda" aria-hidden="true"></pre>
+        <canvas id="onda" width="880" height="880" aria-hidden="true"></canvas>
         <p class="subtitulo" id="subtitulo" lang="es" aria-hidden="true">Pregúntame por mi experiencia, mis proyectos o mi formación.</p>
       </div>
     </section>
@@ -54,8 +59,8 @@
     <!-- Solo se añade un proyecto con el visto bueno de Raúl. Para añadir otro, copia un <article> completo. -->
     <section id="proyectos" class="bloque">
       <p class="rotulo"><span>[ sec.01 ]</span><span data-en="1 project">1 proyecto</span></p>
-      <h2 data-en="Projects">Proyectos</h2>
-      <article class="proyecto">
+      <h2><i class="ico s-proyectos"></i><span data-en="Projects">Proyectos</span></h2>
+      <article class="proyecto" id="terminal-de-fichajes">
         <div class="proyecto-info">
           <p class="proyecto-numero">01 / 2025</p>
           <h3 data-en="Time clock terminal">Terminal de fichajes</h3>
@@ -63,7 +68,7 @@
           <p data-en="Clock-in and clock-out from the web, an administration panel with XML export, and a Java desktop application with weekly hours and incidents.">Entrada y salida desde la web, panel de administración con exportación a XML, y aplicación de escritorio en Java con las horas y las incidencias de la semana.</p>
           <ul class="etiquetas">
             <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Java</li><li>MySQL</li>
-            <li class="conjunto" data-en="👥 Joint work">👥 Trabajo conjunto</li>
+            <li class="conjunto"><i class="ico s-equipo"></i><span data-en="Joint work">Trabajo conjunto</span></li>
           </ul>
           <button type="button" class="boton" id="abrir-demo" aria-haspopup="dialog" data-en="View demo →">Ver demo →</button>
         </div>
@@ -76,13 +81,12 @@
 
     <section id="herramientas" class="bloque">
       <p class="rotulo"><span>[ sec.02 ]</span><span data-en="15 programs and languages">15 programas y lenguajes</span></p>
-      <h2 data-en="Tools and knowledge">Herramientas y conocimientos</h2>
+      <h2><i class="ico s-herramientas"></i><span data-en="Tools and knowledge">Herramientas y conocimientos</span></h2>
       <div class="carrusel" id="carrusel">
         <ul class="cinta"><li><i class="ico make"></i>Make</li><li><i class="ico elevenlabs"></i>ElevenLabs</li><li><i class="ico vscode"></i>Visual Studio Code</li><li><i class="ico claude"></i>Claude</li><li><i class="ico illustrator"></i>Illustrator</li><li><i class="ico photoshop"></i>Photoshop</li><li><i class="ico virtualbox"></i>VirtualBox</li><li><i class="ico netbeans"></i>NetBeans</li><li><i class="ico eclipse"></i>Eclipse</li></ul>
         <ul class="cinta inversa"><li><i class="ico html"></i>HTML</li><li><i class="ico css"></i>CSS</li><li><i class="ico javascript"></i>JavaScript</li><li><i class="ico php"></i>PHP</li><li><i class="ico java"></i>Java</li><li><i class="ico mysql"></i>MySQL</li></ul>
       </div>
-      <button type="button" class="demo-texto" id="carrusel-pausa" aria-pressed="false" data-en="Pause the carousel">Pausar el carrusel</button>
-      <div class="saberes">
+      <div class="saberes" id="conocimientos">
         <article>
           <h3 data-en="From idea to application with AI">De la idea a la aplicación con IA</h3>
           <p data-en="I describe what I need in plain language, direct the AI while it writes the code, then test and correct until it works.">Explico lo que necesito en lenguaje natural, dirijo a la IA mientras escribe el código, y pruebo y corrijo hasta que funciona.</p>
@@ -99,10 +103,10 @@
           <h3 data-en="Plugins, mods and skills">Plugins, mods y skills</h3>
           <p data-en="Adapting the tools to the way I work.">Adaptar las herramientas a mi forma de trabajar.</p>
         </article>
-        <article class="nas">
+        <article class="nas" id="nas">
           <div>
             <h3 data-en="NAS servers">Servidores NAS</h3>
-            <p data-en="I use them at work and at home, where I experiment with my own to build projects.">Los utilizo en la empresa y también en casa, donde experimento con el mío para poder realizar proyectos.</p>
+            <p data-en="I use them at work and at home, where I experiment to build projects.">Los utilizo en la empresa y también en casa, donde experimento para poder realizar proyectos.</p>
           </div>
           <ul>
             <li><i class="ico synology"></i><b>Synology</b><span data-en="At work">En la empresa</span></li>
@@ -114,21 +118,25 @@
 
     <section id="experiencia" class="bloque papel">
       <p class="rotulo"><span>[ sec.03 ]</span><span data-en="6 companies">6 empresas</span></p>
-      <h2 data-en="Experience">Experiencia</h2>
+      <h2><i class="ico s-experiencia"></i><span data-en="Experience">Experiencia</span></h2>
       <ol class="historial trayectoria">
-        <li class="actual">
+        <li id="grupo-loang" class="actual">
           <p class="fecha" data-en="Currently">Actualmente</p>
-          <div><h3>Grupo Loang</h3></div>
+          <div>
+            <h3>Grupo Loang</h3>
+            <p class="puesto" data-en="Developer">Desarrollador</p>
+            <p data-en="Building automations and managing AI and AI agents.">Creación de automatizaciones y gestión de IA y agentes de IA.</p>
+          </div>
         </li>
-        <li>
+        <li id="ocaso">
           <p class="fecha" data-en="June to November 2025">Junio a noviembre de 2025</p>
           <div>
             <h3>Ocaso</h3>
             <p class="puesto" data-en="Telephone agent and claims manager">Teleoperador y gestor de siniestros</p>
-            <p data-en="Besides handling claims, the team relied on me when the internal application failed, to report the JavaScript error code or other technical problems.">Además de gestionar siniestros, contaban conmigo cuando fallaba la aplicación interna, para enviar el código de error de JavaScript o avisar de problemas técnicos.</p>
+            <p data-en="I was one of the people in charge of contacting technical support when the internal application or software failed.">Era uno de los encargados de contactar con el soporte técnico cuando la aplicación o el software interno fallaba.</p>
           </div>
         </li>
-        <li>
+        <li id="alba-digital">
           <p class="fecha" data-en="2020 to 2023">2020 a 2023</p>
           <div>
             <h3>Alba Digital</h3>
@@ -136,7 +144,7 @@
             <p data-en="I worked in every area of a print shop, including customer service.">Toqué todos los campos de trabajo que existen en una imprenta, incluido el trato con el cliente.</p>
           </div>
         </li>
-        <li>
+        <li id="nwc10-lab">
           <p class="fecha" data-en="September to October 2019">Septiembre a octubre de 2019</p>
           <div>
             <h3>NWC10 LAB</h3>
@@ -144,7 +152,7 @@
             <p data-en="I laid out and designed applications that were integrated later.">Maqueté y diseñé algunas aplicaciones que se integrarían más adelante.</p>
           </div>
         </li>
-        <li>
+        <li id="gira-coca-cola">
           <p class="fecha" data-en="July 2016">Julio de 2016</p>
           <div>
             <h3>Gira Coca-Cola</h3>
@@ -152,7 +160,7 @@
             <p data-en="I configured and worked with instant translation devices.">Configuré y trabajé con dispositivos de traducción instantánea.</p>
           </div>
         </li>
-        <li>
+        <li id="factum-it">
           <p class="fecha" data-en="April to June 2016">Abril a junio de 2016</p>
           <div>
             <h3>Factum IT</h3>
@@ -165,30 +173,30 @@
 
     <section id="formacion" class="bloque papel">
       <p class="rotulo"><span>[ sec.04 ]</span><span data-en="6 courses">6 cursos</span></p>
-      <h2 data-en="Education">Formación</h2>
+      <h2><i class="ico s-formacion"></i><span data-en="Education">Formación</span></h2>
       <ol class="historial">
-        <li>
+        <li id="curso-web">
           <p class="fecha">2026</p>
           <div>
             <h3 data-en="Web Application Development">Desarrollo de Aplicaciones Web</h3>
             <p class="puesto" data-en="iFP, higher vocational qualification completed">iFP, grado superior terminado</p>
           </div>
         </li>
-        <li>
+        <li id="curso-multiplataforma">
           <p class="fecha">2025</p>
           <div>
             <h3 data-en="Multiplatform Application Development">Desarrollo de Aplicaciones Multiplataforma</h3>
             <p class="puesto" data-en="I.E.S. El Lago, first year of higher vocational training">I.E.S. El Lago, primer curso de grado superior</p>
           </div>
         </li>
-        <li>
+        <li id="curso-diseno-web">
           <p class="fecha">2022</p>
           <div>
             <h3 data-en="Professional Web Programmer and Designer">Programador y Diseñador Web Profesional</h3>
             <p class="puesto">Deusto Formación</p>
           </div>
         </li>
-        <li>
+        <li id="curso-preimpresion">
           <p class="fecha">2020</p>
           <div>
             <h3 data-en="Digital Prepress">Preimpresión Digital</h3>
@@ -196,7 +204,7 @@
             <p data-en="Text and photo processing, page layout and assembly of electronic publications.">Tratamiento de textos y fotos, compaginación y ensamblado de publicaciones electrónicas.</p>
           </div>
         </li>
-        <li>
+        <li id="curso-publicacion-web">
           <p class="fecha" data-en="5 months">5 meses</p>
           <div>
             <h3 data-en="Web Design and Publishing">Confección y Publicación Web</h3>
@@ -204,7 +212,7 @@
             <p data-en="HTML5, CSS3, JavaScript, Java, responsive design, Bootstrap and Flexbox.">HTML5, CSS3, JavaScript, Java, diseño adaptable, Bootstrap y Flexbox.</p>
           </div>
         </li>
-        <li>
+        <li id="curso-redes">
           <p class="fecha">2016</p>
           <div>
             <h3 data-en="Assistant Technician in Microsystems and Networks">Técnico auxiliar en Microsistemas y Redes</h3>
@@ -215,12 +223,13 @@
       </ol>
     </section>
 
-    <section class="bloque sobre papel">
+    <section id="sobre-mi" class="bloque sobre papel">
       <img src="img/profile.jpg" width="1004" height="1600" loading="lazy" alt="Foto de Raúl López" data-en-alt="Photo of Raúl López">
       <div>
         <h2 data-en="About me">Sobre mí</h2>
         <p data-en="Since I was a child I have paid more attention to the design of websites, environments and video games than to their stories.">Desde bien pequeño me he fijado más en los diseños de las webs, entornos y videojuegos que en la propia historia de los mismos.</p>
-        <p data-en="Off the clock I enjoy cartoons, anime and above all video games: League of Legends, Valorant and Marvel Rivals, where you need both individual skill and good teamwork.">Fuera del trabajo me gustan los dibujos, el anime y, sobre todo, los videojuegos: League of Legends, Valorant y Marvel Rivals, donde hacen falta habilidad propia y buen juego en equipo.</p>
+        <p class="lema" data-en="Skill wins plays. Teamwork wins games.">La habilidad gana jugadas. El equipo gana partidas.</p>
+        <p data-en="I see it in every game of League of Legends, Valorant and Marvel Rivals.">Lo compruebo en cada partida de League of Legends, Valorant y Marvel Rivals.</p>
       </div>
     </section>
 
@@ -235,6 +244,68 @@
       <a class="boton" id="descargar-cv" href="docs/cv.pdf" download="CV-Raul-Lopez.pdf" data-en="Download CV">Descargar CV</a>
     </section>
   </main>
+
+  <!-- Menú vertical para móvil y tableta -->
+  <dialog class="menu" id="menu" aria-label="Menú" data-en-label="Menu">
+    <header>
+      <p data-en="Menu">Menú</p>
+      <button type="button" id="menu-cerrar" aria-label="Cerrar el menú" data-en-label="Close the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <nav aria-label="Menú completo" data-en-label="Full menu">
+      <details name="menu">
+        <summary><i class="ico s-proyectos"></i><span data-en="Projects">Proyectos</span></summary>
+        <ul>
+          <li><a href="#proyectos" data-en="View section">Ver sección</a></li>
+          <li><a href="#terminal-de-fichajes" data-en="Time clock terminal">Terminal de fichajes</a></li>
+          <li><a href="#terminal-de-fichajes" data-abre="abrir-demo" data-en="Open the demo">Abrir la demo</a></li>
+        </ul>
+      </details>
+      <details name="menu">
+        <summary><i class="ico s-herramientas"></i><span data-en="Tools">Herramientas</span></summary>
+        <ul>
+          <li><a href="#herramientas" data-en="View section">Ver sección</a></li>
+          <li><a href="#carrusel" data-en="Programs and languages">Programas y lenguajes</a></li>
+          <li><a href="#conocimientos" data-en="Knowledge">Conocimientos</a></li>
+          <li><a href="#nas" data-en="NAS servers">Servidores NAS</a></li>
+        </ul>
+      </details>
+      <details name="menu">
+        <summary><i class="ico s-experiencia"></i><span data-en="Experience">Experiencia</span></summary>
+        <ul>
+          <li><a href="#experiencia" data-en="View section">Ver sección</a></li>
+          <li><a href="#grupo-loang">Grupo Loang</a></li>
+          <li><a href="#ocaso">Ocaso</a></li>
+          <li><a href="#alba-digital">Alba Digital</a></li>
+          <li><a href="#nwc10-lab">NWC10 LAB</a></li>
+          <li><a href="#gira-coca-cola">Gira Coca-Cola</a></li>
+          <li><a href="#factum-it">Factum IT</a></li>
+        </ul>
+      </details>
+      <details name="menu">
+        <summary><i class="ico s-formacion"></i><span data-en="Education">Formación</span></summary>
+        <ul>
+          <li><a href="#formacion" data-en="View section">Ver sección</a></li>
+          <li><a href="#curso-web" data-en="Web Application Development">Desarrollo de Aplicaciones Web</a></li>
+          <li><a href="#curso-multiplataforma" data-en="Multiplatform Application Development">Desarrollo de Aplicaciones Multiplataforma</a></li>
+          <li><a href="#curso-diseno-web" data-en="Professional Web Programmer and Designer">Programador y Diseñador Web Profesional</a></li>
+          <li><a href="#curso-preimpresion" data-en="Digital Prepress">Preimpresión Digital</a></li>
+          <li><a href="#curso-publicacion-web" data-en="Web Design and Publishing">Confección y Publicación Web</a></li>
+          <li><a href="#curso-redes" data-en="Assistant Technician in Microsystems and Networks">Técnico auxiliar en Microsistemas y Redes</a></li>
+        </ul>
+      </details>
+      <details name="menu">
+        <summary><i class="ico s-contacto"></i><span data-en="Contact">Contacto</span></summary>
+        <ul>
+          <li><a href="#contacto" data-en="View section">Ver sección</a></li>
+          <li><a href="mailto:raul.lopez.rojo97@gmail.com" data-en="Email">Correo</a></li>
+          <li><a href="tel:+34699331291" data-en="Phone">Teléfono</a></li>
+          <li><a href="https://www.linkedin.com/in/raulopezrojo/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="#contacto" data-abre="descargar-cv" data-en="Download CV">Descargar CV</a></li>
+          <li><a href="#sobre-mi" data-en="About me">Sobre mí</a></li>
+        </ul>
+      </details>
+    </nav>
+  </dialog>
 
   <!-- Demo del terminal de fichajes: datos inventados, sin base de datos -->
   <dialog class="demo" id="demo-fichajes" aria-labelledby="demo-titulo">
@@ -261,8 +332,10 @@
           <button type="button" class="boton" id="demo-entrada" data-en="Clock in">Entrada</button>
           <button type="button" class="boton" id="demo-salida" data-en="Clock out">Salida</button>
         </div>
-        <p class="demo-aviso" id="demo-aviso" role="status"></p>
-        <button type="button" class="demo-texto" id="demo-reiniciar" data-en="Restart the demo">Reiniciar la demo</button>
+        <div class="demo-pie">
+          <p class="demo-aviso" id="demo-aviso" role="status"></p>
+          <button type="button" class="demo-texto" id="demo-reiniciar" data-en="Restart">Reiniciar</button>
+        </div>
       </section>
       <section data-panel="1" hidden>
         <p data-en="The administrator sees every record and can download them.">El administrador ve todos los fichajes y puede descargarlos.</p>

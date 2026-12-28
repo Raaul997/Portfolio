@@ -31,10 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const buscar = (id, dia, tipo) => fichajes.find((f) => f.id === id && f.dia === dia && f.tipo === tipo);
   const minutos = (hora) => Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3));
   const esIncidencia = (f) => (f.tipo === 'E' ? f.hora > ENTRADA_MAX : f.hora < SALIDA_MIN);
-  const avisar = (texto) => {
-    $('demo-aviso').textContent = texto;
-    if (texto) $('demo-aviso').scrollIntoView({ block: 'nearest' });
-  };
+  const avisar = (texto) => { $('demo-aviso').textContent = texto; };
 
   const fila = (celdas) => {
     const tr = document.createElement('tr');
@@ -97,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dialogo.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = Number(p.dataset.panel) !== n; });
     $('demo-anterior').disabled = n === 0;
     $('demo-siguiente').textContent = n === 2 ? t('Terminar', 'Finish') : t('Siguiente', 'Next');
-    dialogo.querySelector('.demo-cuerpo').scrollTop = 0;
+    dialogo.querySelector('[data-panel="1"]').scrollTop = 0;
   };
 
   const fichar = (tipo) => {

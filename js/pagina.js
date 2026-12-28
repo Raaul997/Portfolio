@@ -25,10 +25,41 @@
         });
       }
     });
-    document.getElementById('carrusel-pausa').addEventListener('click', (e) => {
-      const parado = carrusel.classList.toggle('parado');
-      e.currentTarget.setAttribute('aria-pressed', String(parado));
+    // Menú vertical de móvil
+    const menu = document.getElementById('menu');
+    document.getElementById('menu-abrir').addEventListener('click', () => menu.showModal());
+    document.getElementById('menu-cerrar').addEventListener('click', () => menu.close());
+    menu.addEventListener('click', (e) => {
+      const enlace = e.target.closest('a');
+      if (!enlace && e.target !== menu) return;
+      menu.close();
+      if (enlace?.dataset.abre) document.getElementById(enlace.dataset.abre).click();
     });
+
+    // "Desarrollador web…": escribe y borra cada especialidad.
+    const escrito = document.getElementById('escrito');
+    const FRASES = {
+      es: ['Desarrollador ', 'web...', 'de IA...', 'de automatizaciones...'],
+      en: ['Developer ', 'for the web...', 'of AI...', 'of automations...'],
+    };
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      raiz.classList.add('escribiendo');
+      let turno = 0;
+      let letras = 0;
+      let borrando = false;
+      const teclear = () => {
+        const [fijo, ...finales] = FRASES[raiz.lang] || FRASES.es;
+        const final = finales[turno % finales.length];
+        letras = Math.min(letras, final.length);
+        escrito.textContent = fijo + final.slice(0, letras);
+        let espera = borrando ? 35 : 85 + Math.random() * 60;
+        if (!borrando && letras === final.length) { borrando = true; espera = 1900; }
+        else if (borrando && letras === 0) { borrando = false; turno += 1; espera = 350; }
+        else letras += borrando ? -1 : 1;
+        setTimeout(teclear, espera);
+      };
+      teclear();
+    }
 
     new IntersectionObserver(([e]) => raiz.classList.toggle('en-portada', e.isIntersecting), { rootMargin: '-120px 0px 0px' })
       .observe(document.getElementById('agente-hablar'));
