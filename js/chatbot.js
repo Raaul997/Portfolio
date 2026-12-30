@@ -12,7 +12,7 @@
   const Reconocimiento = window.SpeechRecognition || window.webkitSpeechRecognition;
 
   // Únicos sitios de la página a los que puede llevar una respuesta, y únicos botones que puede pulsar.
-  const SECCIONES = ['inicio', 'proyectos', 'herramientas', 'conocimientos', 'nas', 'experiencia', 'formacion', 'sobre-mi', 'contacto'];
+  const SECCIONES = ['inicio', 'proyectos', 'herramientas', 'conocimientos', 'nas', 'niveles', 'experiencia', 'formacion', 'sobre-mi', 'contacto'];
   const BOTONES = ['abrir-demo', 'descargar-cv'];
   const LARGO_MAXIMO = 200; // también para lo que llega del micrófono
 

@@ -8,7 +8,7 @@ Cada respuesta tiene este formato:
 - `Pregunta:` texto del botón de sugerencia (opcional).
 - `Claves:` palabras o frases que activan la respuesta, separadas por comas. Da igual poner tildes o mayúsculas.
 - `Audio:` archivo grabado dentro de la carpeta `audio` (opcional). Si falta, lee el texto la voz del navegador.
-- `Seccion:` parte de la página a la que lleva al visitante: `proyectos`, `herramientas`, `experiencia`, `formacion`, `sobre-mi` o `contacto` (opcional).
+- `Seccion:` parte de la página a la que lleva al visitante: `proyectos`, `herramientas`, `niveles`, `experiencia`, `formacion`, `sobre-mi` o `contacto` (opcional).
 - `Abre:` `abrir-demo` abre la demo de fichajes y `descargar-cv` descarga el currículum (opcional).
 - Después, el texto de la respuesta.
 
@@ -125,6 +125,57 @@ Audio:
 Seccion: herramientas
 
 Explico lo que necesito en lenguaje natural, dirijo a la IA mientras escribe el código, y pruebo y corrijo hasta que funciona. También elijo el modelo adecuado para cada tarea y controlo los recursos que consume.
+
+## llm
+Claves: llm, llms, que es un llm, modelo de lenguaje, modelos de lenguaje, gpt, chatgpt, gemini
+Audio:
+Seccion: herramientas
+
+Un LLM es un modelo de lenguaje, lo que hay detrás de asistentes como Claude. Trabajo con ellos: elijo el que mejor encaja, le doy buenas instrucciones y vigilo lo que consume.
+
+## agentes
+Pregunta: ¿Creas agentes de IA?
+Claves: agente, agentes, agente de ia, agentes de ia, creas agentes de ia, que es un agente, crear agentes, asistentes de voz, asistentes virtuales
+Audio:
+Seccion: herramientas
+
+Un agente es una IA que, además de contestar, hace cosas: consulta datos, usa herramientas y sigue unos pasos. En mi trabajo actual creo automatizaciones y gestiono agentes de IA.
+
+## automatizaciones
+Claves: automatizar, automatizas, automatizacion, automatizaciones, sabes automatizar, tareas repetitivas, flujos
+Audio:
+Seccion: herramientas
+
+Uso Make para conectar aplicaciones entre sí, y que las tareas repetitivas se hagan solas.
+
+## git
+Claves: git, github, repositorio, repositorios, control de versiones, versiones
+Audio:
+Seccion: herramientas
+
+Sí, uso Git y GitHub. Así queda guardada cada versión del código. Esta misma web está en GitHub.
+
+## sistemas
+Claves: linux, ubuntu, redes, windows server, virtualizacion, virtualbox, maquina virtual, maquinas virtuales, sistemas operativos
+Audio:
+Seccion: herramientas
+
+Linux, Ubuntu, redes y virtualización los estudié en el curso de Microsistemas y Redes. También conozco VirtualBox.
+
+## docker
+Claves: docker, sabes docker, contenedor, contenedores
+Audio:
+Seccion: niveles
+
+Docker lo estoy aprendiendo. Sirve para meter una aplicación en un contenedor, con todo lo que necesita, y que funcione igual en cualquier ordenador.
+
+## aprendiendo
+Pregunta: ¿Qué estás aprendiendo?
+Claves: aprendiendo, aprender, que estas aprendiendo, que quieres aprender, rag, mcp, python, webhook, webhooks, modelos en local, integracion continua
+Audio:
+Seccion: niveles
+
+Ahora estoy con Docker, Python y los modelos de IA en local. También con RAG, que es que la IA responda con tus propios documentos, y con MCP, que sirve para conectarla a otras herramientas.
 
 ## apis
 Claves: api, apis, endpoint, endpoints, integraciones, integracion, conectar servicios

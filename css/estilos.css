@@ -168,18 +168,26 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
 .s-proyectos { --i: url(../icons/seccion-proyectos.svg); } .s-herramientas { --i: url(../icons/seccion-herramientas.svg); } .s-experiencia { --i: url(../icons/seccion-experiencia.svg); } .s-formacion { --i: url(../icons/seccion-formacion.svg); } .s-contacto { --i: url(../icons/seccion-contacto.svg); } .s-equipo { --i: url(../icons/seccion-equipo.svg); } 
 .html { --i: url(../icons/html5.svg); } .css { --i: url(../icons/css.svg); } .javascript { --i: url(../icons/javascript.svg); }
 .php { --i: url(../icons/php.svg); } .java { --i: url(../icons/openjdk.svg); } .mysql { --i: url(../icons/mysql.svg); }
-.virtualbox { --i: url(../icons/virtualbox.svg); }
+.virtualbox { --i: url(../icons/virtualbox.svg); } .git { --i: url(../icons/git.svg); } .github { --i: url(../icons/github.svg); } .docker { --i: url(../icons/docker.svg); }
 .netbeans { --i: url(../icons/apachenetbeanside.svg); } .eclipse { --i: url(../icons/eclipseide.svg); }
 .cinta .ico { width: 2.4rem; height: 2.4rem; }
 .cinta .html { background: #e8632c; } .cinta .css { background: #8a5cd0; } .cinta .javascript { background: #e3b90f; }
 .cinta .php { background: #7a86c9; width: 3.4rem; } .cinta .java { background: #e07b2a; } .cinta .mysql { background: #3f8fb0; width: 3.2rem; }
-.cinta .virtualbox { background: #4a90d9; } .cinta .netbeans { background: #4c9fe0; } .cinta .eclipse { background: #8a7bd1; }
+.cinta .virtualbox { background: #4a90d9; } .cinta .netbeans { background: #4c9fe0; } .cinta .eclipse { background: #8a7bd1; } .cinta .git { background: #f05033; }
 .saberes .nas { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
 .nas ul { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .nas li { display: grid; justify-items: start; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--pieza); padding: 1.1rem; }
 .nas li .ico { width: 3.2rem; height: 2.4rem; mask-position: left; -webkit-mask-position: left; margin-bottom: .5rem; }
 .nas li .synology { width: 6.5rem; }
 .nas li span { color: var(--suave); font-size: .95rem; }
+.niveles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.6rem; }
+.niveles > article { border: 1px solid var(--linea); border-radius: var(--radio); background: var(--pieza); padding: 1.4rem; }
+.niveles h3 { font-size: 1.35rem; margin-bottom: .3rem; }
+.niveles p { color: var(--suave); margin-bottom: 1.1rem; }
+.niveles li { display: flex; align-items: center; gap: .4rem; }
+.niveles li .ico { width: 1.05rem; height: 1.05rem; }
+.niveles .siguiente { border-style: dashed; background: none; }
+.siguiente .etiquetas li { background: none; box-shadow: inset 0 0 0 1px var(--linea); }
 
 /* Experiencia y formación */
 .historial li { display: grid; grid-template-columns: 15rem 1fr; gap: 3rem; padding: 1.35rem 0; border-top: 1px solid var(--linea); }
@@ -302,7 +310,7 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
   .oficio svg { width: 1.35rem; }
   .agente .boton { flex: 1 1 100%; }
   .bloque { padding-block: 3.5rem; }
-  .proyecto, .saberes, .saberes .nas, .sobre { grid-template-columns: 1fr; }
+  .proyecto, .saberes, .saberes .nas, .niveles, .sobre { grid-template-columns: 1fr; }
   #proyectos { --paso: 2.3rem; }
   .pila { padding-top: 1rem; }
   .proyecto { gap: 1rem; padding: .9rem 1.1rem 1.1rem; align-content: start; }
@@ -392,5 +400,6 @@ h2 .ico { display: inline-block; width: .82em; height: .82em; margin-right: .32e
   .etiquetas li { font-size: 8pt; border: 1px solid var(--linea); }
   .carrusel { margin: 0; gap: .1cm; overflow: visible; } .cinta { width: auto; flex-wrap: wrap; } .cinta li { display: flex; align-items: center; width: auto; height: auto; border: 0; margin: 0 .45cm .05cm 0; font-size: 8.5pt; gap: .15cm; } .ico, .cinta .ico { width: .42cm; height: .42cm; }
   .saberes { column-gap: .6cm; margin-top: .15cm; } .saberes > article { padding: .12cm 0; border: 0; break-inside: avoid; } .saberes h3 { margin: 0; } .saberes .nas { gap: .6cm; }
+  .niveles { gap: .5cm; margin-top: .2cm; break-inside: avoid; } .niveles > article { border: 0; padding: 0; } .niveles h3 { margin: 0; } .niveles p { margin: 0 0 .1cm; } .niveles li .ico { display: none; } .siguiente .etiquetas li { box-shadow: none; }
   .nas li { border: 0; padding: 0; } .nas li .ico { width: .5cm; height: .5cm; margin: 0; } .nas li .synology { width: 1.6cm; } .nas li span { font-size: 9pt; }
 }
