@@ -247,7 +247,7 @@ Claves: contacto, contactar, contacto contigo, correo, email, telefono, llamar, 
 Audio:
 Seccion: contacto
 
-Puedes escribirme por correo o por LinkedIn. Tienes los enlaces, el teléfono y el currículum para descargar en esta misma página.
+Puedes escribirme por correo o por LinkedIn. Tienes los enlaces y el currículum para descargar en esta misma página.
 
 ## abrir-demo
 Claves: demo, ver demo, probar demo, probar la demo, abre la demo, abrir demo, enseñame la demo, demo de fichajes
